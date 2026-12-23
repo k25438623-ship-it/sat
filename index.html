@@ -421,7 +421,6 @@
       </div>
       <div class="top-actions">
         <button type="button" class="install-btn" id="installBtn">Скачать</button>
-        <button type="button" class="link-btn" id="replayBtn">Заставка</button>
       </div>
     </header>
 
@@ -469,7 +468,7 @@
       const data = [
         {
           id: "strawberry",
-          title: "Клубника и сладкие боксы",
+          title: "Клубника и боксы",
           sub: "Клубника в шоколаде, сладкие букеты и боксы",
           vendors: []
         },
@@ -509,7 +508,6 @@
       const progressFill = document.getElementById("progressFill");
       const timerLabel = document.getElementById("timerLabel");
       const skipBtn = document.getElementById("skipBtn");
-      const replayBtn = document.getElementById("replayBtn");
       const installBtn = document.getElementById("installBtn");
       const app = document.getElementById("app");
 
@@ -729,7 +727,6 @@
       document.getElementById("backToSectionBtn").addEventListener("click", () => { cart = {}; currentVendor = null; showScreen(screenSection); });
 
       skipBtn.addEventListener("click", enterApp);
-      replayBtn.addEventListener("click", startSplash);
 
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
