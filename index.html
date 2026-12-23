@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SÄT — Усть-Каменогорск</title>
+  <style>
+    :root {
+      --bg: #F8F7F3;
+      --surface: #FFFFFF;
+      --text: #1A221E;
+      --muted: #5A655F;
+      --sand: #EFEBE1;
+      --accent: #2E7D5B;
+      --accent-soft: #E6F2EC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 48px 24px 36px;
+      background-color: var(--bg);
+      opacity: 1;
+      transition: opacity 0.45s ease;
+    }
+
+    .splash.is-fading { opacity: 0; pointer-events: none; }
+    .splash.is-hidden { display: none; }
+    .splash-top { height: 20px; }
+
+    .brand-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: clamp(44px, 11vw, 64px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      display: inline-block;
+      transform: translateY(-2px);
+    }
+
+    .brand-subtitle {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .splash-bottom {
+      width: 100%;
+      max-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      border-radius: 999px;
+      background-color: var(--sand);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background-color: var(--accent);
+      transition: width 0.2s linear;
+    }
+
+    .splash-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      font: inherit;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .link-btn:hover { color: var(--text); background-color: var(--sand); }
+
+    .app {
+      display: none;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 20px 16px 110px;
+    }
+
+    .app.is-active { display: block; }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--sand);
+      margin-bottom: 20px;
+      gap: 10px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .install-btn {
+      display: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: none;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .install-btn.is-visible { display: inline-flex; align-items: center; }
+
+    .mini-logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .mini-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      display: inline-block;
+    }
+
+    .mini-city { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .screen { display: none; }
+    .screen.is-active { display: block; }
+    .intro-text { font-size: 15px; line-height: 1.5; color: var(--muted); margin-bottom: 20px; }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+      margin-bottom: 14px;
+    }
+
+    .section-title { font-size: 22px; font-weight: 650; margin-bottom: 16px; }
+
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .section-card {
+      background-color: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-card:hover { border-color: var(--accent); }
+    .section-card-title { font-size: 16px; font-weight: 650; color: var(--text); }
+    .section-card-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+    .vendors-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .vendor-card {
+      background-color: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vendor-name { font-size: 18px; font-weight: 650; }
+    .vendor-city { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .vendor-desc { font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+    .vendor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--sand);
+    }
+
+    .vendor-price { font-size: 14px; font-weight: 600; }
+
+    .btn-primary-soft {
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .vendor-hero {
+      background-color: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .menu-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .menu-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .menu-item {
+      background-color: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .menu-item-info { display: flex; flex-direction: column; gap: 4px; }
+    .menu-item-title { font-size: 15px; font-weight: 600; }
+    .menu-item-desc { font-size: 13px; color: var(--muted); }
+    .menu-item-price { font-size: 14px; font-weight: 650; margin-top: 2px; }
+
+    .add-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--sand);
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .qty-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .empty-state {
+      background-color: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 18px;
+      padding: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .order-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 12px 16px 18px;
+      background-color: var(--bg);
+      border-top: 1px solid var(--sand);
+      z-index: 40;
+    }
+
+    .order-bar.is-visible { display: block; }
+
+    .order-bar-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .order-count { font-size: 12px; color: var(--muted); }
+    .order-total { font-size: 18px; font-weight: 700; }
+
+    .order-btn {
+      padding: 13px 20px;
+      border-radius: 12px;
+      border: none;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <section class="splash" id="splash" aria-label="Заставка SÄT">
+    <div class="splash-top"></div>
+    <div class="brand-center">
+      <div class="brand-wordmark">
+        <span>SÄT</span>
+        <span class="brand-dot" aria-hidden="true"></span>
+      </div>
+      <p class="brand-subtitle">Усть-Каменогорск · Всё своё рядом</p>
+    </div>
+    <div class="splash-bottom">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="splash-controls">
+        <span id="timerLabel">7 сек</span>
+        <span>·</span>
+        <button type="button" class="link-btn" id="skipBtn">Пропустить</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="app" id="app">
+    <header class="top-bar">
+      <div id="homeLogoBtn">
+        <div class="mini-logo">
+          <span>SÄT</span>
+          <span class="mini-dot" aria-hidden="true"></span>
+        </div>
+        <div class="mini-city">Усть-Каменогорск · Всё своё рядом</div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="install-btn" id="installBtn">Скачать</button>
+        <button type="button" class="link-btn" id="replayBtn">Заставка</button>
+      </div>
+    </header>
+
+    <section class="screen is-active" id="screenHome">
+      <p class="intro-text">
+        Локальный каталог в Усть-Каменогорске — выберите раздел, откройте карточку и соберите заказ напрямую.
+      </p>
+      <div class="sections-grid" id="sectionsGrid"></div>
+    </section>
+
+    <section class="screen" id="screenSection">
+      <button type="button" class="back-btn" id="backToHomeBtn">← Все разделы</button>
+      <h1 class="section-title" id="sectionTitle"></h1>
+      <div class="vendors-list" id="vendorsList"></div>
+    </section>
+
+    <section class="screen" id="screenVendor">
+      <button type="button" class="back-btn" id="backToSectionBtn">← Назад к списку</button>
+      <div class="vendor-hero">
+        <h1 class="vendor-name" id="vendorDetailName"></h1>
+        <div class="vendor-city">Усть-Каменогорск</div>
+        <p class="vendor-desc" id="vendorDetailDesc" style="margin-top: 10px;"></p>
+      </div>
+      <div class="menu-label">Меню и прайс-лист</div>
+      <div class="menu-list" id="menuList"></div>
+    </section>
+  </main>
+
+  <div class="order-bar" id="orderBar">
+    <div class="order-bar-inner">
+      <div>
+        <div class="order-count" id="orderCount">0 позиций</div>
+        <div class="order-total" id="orderTotal">0 ₸</div>
+      </div>
+      <button type="button" class="order-btn" id="whatsappBtn">Оформить заказ</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TOTAL_SEC = 7;
+
+      // Разделы и карточки добавляешь сюда по мере готовности
+      const data = [];
+
+      const splash = document.getElementById("splash");
+      const progressFill = document.getElementById("progressFill");
+      const timerLabel = document.getElementById("timerLabel");
+      const skipBtn = document.getElementById("skipBtn");
+      const replayBtn = document.getElementById("replayBtn");
+      const installBtn = document.getElementById("installBtn");
+      const app = document.getElementById("app");
+
+      const screenHome = document.getElementById("screenHome");
+      const screenSection = document.getElementById("screenSection");
+      const screenVendor = document.getElementById("screenVendor");
+
+      const sectionsGrid = document.getElementById("sectionsGrid");
+      const sectionTitle = document.getElementById("sectionTitle");
+      const vendorsList = document.getElementById("vendorsList");
+
+      const vendorDetailName = document.getElementById("vendorDetailName");
+      const vendorDetailDesc = document.getElementById("vendorDetailDesc");
+      const menuList = document.getElementById("menuList");
+
+      const orderBar = document.getElementById("orderBar");
+      const orderCount = document.getElementById("orderCount");
+      const orderTotal = document.getElementById("orderTotal");
+      const whatsappBtn = document.getElementById("whatsappBtn");
+
+      let remaining = TOTAL_SEC;
+      let intervalId = null;
+      let hideTimeoutId = null;
+      let currentSection = null;
+      let currentVendor = null;
+      let cart = {};
+      let deferredPrompt = null;
+
+      function formatPrice(num) {
+        return Number(num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+      }
+
+      function clearTimers() {
+        if (intervalId) { clearInterval(intervalId); intervalId = null; }
+        if (hideTimeoutId) { clearTimeout(hideTimeoutId); hideTimeoutId = null; }
+      }
+
+      function enterApp() {
+        clearTimers();
+        progressFill.style.width = "100%";
+        timerLabel.textContent = "0 сек";
+        splash.classList.add("is-fading");
+        app.classList.add("is-active");
+        hideTimeoutId = setTimeout(() => splash.classList.add("is-hidden"), 450);
+      }
+
+      function startSplash() {
+        clearTimers();
+        remaining = TOTAL_SEC;
+        progressFill.style.width = "0%";
+        timerLabel.textContent = remaining + " сек";
+        app.classList.remove("is-active");
+        splash.classList.remove("is-hidden");
+        splash.classList.remove("is-fading");
+
+        intervalId = setInterval(() => {
+          remaining -= 1;
+          const pct = Math.min(100, Math.round(((TOTAL_SEC - remaining) / TOTAL_SEC) * 100));
+          progressFill.style.width = pct + "%";
+          timerLabel.textContent = Math.max(0, remaining) + " сек";
+          if (remaining <= 0) enterApp();
+        }, 1000);
+      }
+
+      function showScreen(target) {
+        [screenHome, screenSection, screenVendor].forEach((el) => el.classList.toggle("is-active", el === target));
+        window.scrollTo(0, 0);
+        updateOrderBar();
+      }
+
+      function renderHome() {
+        if (!Array.isArray(data) || data.length === 0) {
+          sectionsGrid.innerHTML =
+            '<div class="empty-state" style="grid-column: 1 / -1;">Разделы пока не добавлены. Заполни массив <code>data</code> в <strong>index.html</strong>.</div>';
+          return;
+        }
+        sectionsGrid.innerHTML = data.map((sec) =>
+          `<button type="button" class="section-card" data-section="${sec.id}">
+            <span class="section-card-title">${sec.title}</span>
+            <span class="section-card-sub">${sec.sub || ""}</span>
+          </button>`
+        ).join("");
+      }
+
+      function openSection(sectionId) {
+        currentSection = data.find((s) => s.id === sectionId);
+        if (!currentSection) return;
+        currentVendor = null;
+        cart = {};
+        sectionTitle.textContent = currentSection.title;
+        const vendors = currentSection.vendors || [];
+        if (vendors.length === 0) {
+          vendorsList.innerHTML = '<div class="empty-state">В этом разделе пока нет карточек.</div>';
+        } else {
+          vendorsList.innerHTML = vendors.map((v) =>
+            `<article class="vendor-card">
+              <div>
+                <h2 class="vendor-name">${v.name}</h2>
+                <div class="vendor-city">Усть-Каменогорск</div>
+                <p class="vendor-desc" style="margin-top:8px;">${v.shortDesc || ""}</p>
+              </div>
+              <div class="vendor-footer">
+                <span class="vendor-price">${v.minPrice || ""}</span>
+                <button type="button" class="btn-primary-soft" data-vendor="${v.id}">Открыть меню</button>
+              </div>
+            </article>`
+          ).join("");
+        }
+        showScreen(screenSection);
+      }
+
+      function openVendor(vendorId) {
+        if (!currentSection) return;
+        currentVendor = (currentSection.vendors || []).find((v) => v.id === vendorId);
+        if (!currentVendor) return;
+        cart = {};
+        vendorDetailName.textContent = currentVendor.name;
+        vendorDetailDesc.textContent = currentVendor.fullDesc || currentVendor.shortDesc || "";
+        renderMenu();
+        showScreen(screenVendor);
+      }
+
+      function renderMenu() {
+        if (!currentVendor) return;
+        const items = currentVendor.menu || [];
+        if (items.length === 0) {
+          menuList.innerHTML = '<div class="empty-state">Позиции ещё не добавлены.</div>';
+          updateOrderBar();
+          return;
+        }
+        menuList.innerHTML = items.map((item) => {
+          const qty = cart[item.id] || 0;
+          const actionHtml = qty === 0
+            ? `<button type="button" class="add-btn" data-add="${item.id}">Добавить</button>`
+            : `<div class="qty-control">
+                <button type="button" class="qty-btn" data-dec="${item.id}">−</button>
+                <span>${qty}</span>
+                <button type="button" class="qty-btn" data-inc="${item.id}">+</button>
+              </div>`;
+          return `<div class="menu-item">
+            <div class="menu-item-info">
+              <div class="menu-item-title">${item.title}</div>
+              <div class="menu-item-desc">${item.desc || ""}</div>
+              <div class="menu-item-price">${formatPrice(item.price)}</div>
+            </div>
+            ${actionHtml}
+          </div>`;
+        }).join("");
+        updateOrderBar();
+      }
+
+      function updateOrderBar() {
+        if (!currentVendor || !screenVendor.classList.contains("is-active")) {
+          orderBar.classList.remove("is-visible");
+          return;
+        }
+        let totalQty = 0;
+        let totalSum = 0;
+        (currentVendor.menu || []).forEach((item) => {
+          const qty = cart[item.id] || 0;
+          if (qty > 0) {
+            totalQty += qty;
+            totalSum += qty * Number(item.price || 0);
+          }
+        });
+        if (totalQty === 0) {
+          orderBar.classList.remove("is-visible");
+          return;
+        }
+        orderCount.textContent = totalQty + (totalQty === 1 ? " позиция" : totalQty < 5 ? " позиции" : " позиций");
+        orderTotal.textContent = formatPrice(totalSum);
+        orderBar.classList.add("is-visible");
+      }
+
+      whatsappBtn.addEventListener("click", () => {
+        if (!currentVendor || !currentVendor.phone) return;
+        const lines = [`Здравствуйте! Заказ через SÄT (${currentVendor.name}):`, ""];
+        let totalSum = 0;
+        (currentVendor.menu || []).forEach((item) => {
+          const qty = cart[item.id] || 0;
+          if (qty > 0) {
+            const sum = qty * Number(item.price || 0);
+            totalSum += sum;
+            lines.push(`• ${item.title} × ${qty} — ${formatPrice(sum)}`);
+          }
+        });
+        lines.push("", `Итого: ${formatPrice(totalSum)}`);
+        window.open(`https://wa.me/${currentVendor.phone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+      });
+
+      sectionsGrid.addEventListener("click", (e) => {
+        const btn = e.target.closest(".section-card");
+        if (btn) openSection(btn.dataset.section);
+      });
+
+      vendorsList.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-vendor]");
+        if (btn) openVendor(btn.dataset.vendor);
+      });
+
+      menuList.addEventListener("click", (e) => {
+        const addBtn = e.target.closest("[data-add]");
+        const incBtn = e.target.closest("[data-inc]");
+        const decBtn = e.target.closest("[data-dec]");
+        if (addBtn) { cart[addBtn.dataset.add] = 1; renderMenu(); }
+        else if (incBtn) { cart[incBtn.dataset.inc] = (cart[incBtn.dataset.inc] || 0) + 1; renderMenu(); }
+        else if (decBtn) {
+          const next = (cart[decBtn.dataset.dec] || 0) - 1;
+          if (next <= 0) delete cart[decBtn.dataset.dec];
+          else cart[decBtn.dataset.dec] = next;
+          renderMenu();
+        }
+      });
+
+      document.getElementById("backToHomeBtn").addEventListener("click", () => { cart = {}; currentVendor = null; showScreen(screenHome); });
+      document.getElementById("homeLogoBtn").addEventListener("click", () => { cart = {}; currentVendor = null; showScreen(screenHome); });
+      document.getElementById("backToSectionBtn").addEventListener("click", () => { cart = {}; currentVendor = null; showScreen(screenSection); });
+
+      skipBtn.addEventListener("click", enterApp);
+      replayBtn.addEventListener("click", startSplash);
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.classList.add("is-visible");
+      });
+
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.classList.remove("is-visible");
+      });
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
+      renderHome();
+      startSplash();
+    })();
+  </script>
+</body>
+</html>
