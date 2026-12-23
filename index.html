@@ -15,6 +15,8 @@
       --sand: #EFEBE1;
       --accent: #2E7D5B;
       --accent-soft: #E6F2EC;
+      --danger: #C0392B;
+      --danger-soft: #FCEAE8;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -147,19 +149,31 @@
       gap: 8px;
     }
 
-    .install-btn {
-      display: none;
+    .install-btn, .admin-toggle-btn {
       padding: 7px 12px;
       border-radius: 9px;
-      border: none;
-      background-color: var(--accent-soft);
-      color: var(--accent);
+      border: 1px solid var(--sand);
+      background-color: var(--surface);
+      color: var(--text);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
 
+    .install-btn {
+      display: none;
+      border: none;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
     .install-btn.is-visible { display: inline-flex; align-items: center; }
+
+    .admin-toggle-btn.is-on {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
 
     .mini-logo {
       display: inline-flex;
@@ -197,6 +211,41 @@
       color: var(--text);
     }
 
+    .admin-banner {
+      display: none;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .admin-banner.is-visible { display: block; }
+
+    .admin-banner-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .admin-banner-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
     .back-btn {
       display: inline-flex;
       align-items: center;
@@ -211,7 +260,15 @@
       margin-bottom: 14px;
     }
 
-    .section-title { font-size: 22px; font-weight: 650; margin-bottom: 16px; }
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .section-title { font-size: 22px; font-weight: 650; }
 
     .sections-grid {
       display: grid;
@@ -234,6 +291,13 @@
     .section-card:hover { border-color: var(--accent); }
     .section-card-title { font-size: 16px; font-weight: 650; color: var(--text); }
     .section-card-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .section-card-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: auto;
+      padding-top: 4px;
+    }
 
     .vendors-list { display: flex; flex-direction: column; gap: 12px; }
 
@@ -251,18 +315,36 @@
     .vendor-city { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .vendor-desc { font-size: 14px; line-height: 1.45; color: var(--muted); }
 
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      background-color: var(--sand);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .ig-link:hover { background-color: var(--accent-soft); color: var(--accent); }
+
     .vendor-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-top: 12px;
       border-top: 1px solid var(--sand);
+      gap: 8px;
     }
 
     .vendor-price { font-size: 14px; font-weight: 600; }
 
+    .btn-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
     .btn-primary-soft {
-      padding: 9px 16px;
+      padding: 9px 14px;
       border-radius: 10px;
       border: none;
       background-color: var(--accent-soft);
@@ -272,12 +354,53 @@
       cursor: pointer;
     }
 
+    .btn-primary {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger-soft {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--danger-soft);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--sand);
+      background-color: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .vendor-hero {
       background-color: var(--surface);
       border: 1px solid var(--sand);
       border-radius: 18px;
       padding: 20px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
+    }
+
+    .block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      margin-top: 18px;
     }
 
     .menu-label {
@@ -286,7 +409,47 @@
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--muted);
-      margin-bottom: 12px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .photo-card {
+      position: relative;
+      background-color: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+    .photo-del-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background-color: rgba(192, 57, 43, 0.92);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .menu-list { display: flex; flex-direction: column; gap: 10px; }
@@ -295,17 +458,50 @@
       background-color: var(--surface);
       border: 1px solid var(--sand);
       border-radius: 16px;
-      padding: 16px;
+      padding: 14px;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .menu-item-info { display: flex; flex-direction: column; gap: 4px; }
+    .menu-item-left {
+      display: flex;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .menu-item-thumb {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 1px solid var(--sand);
+    }
+
+    .menu-item-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .menu-item-title { font-size: 15px; font-weight: 600; }
-    .menu-item-desc { font-size: 13px; color: var(--muted); }
+    .menu-item-desc { font-size: 13px; color: var(--muted); line-height: 1.35; }
     .menu-item-price { font-size: 14px; font-weight: 650; margin-top: 2px; }
+
+    .menu-item-photos {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    .menu-item-photos img {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 1px solid var(--sand);
+    }
 
     .add-btn {
       padding: 9px 14px;
@@ -316,6 +512,7 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .qty-control {
@@ -328,6 +525,7 @@
       color: var(--accent);
       font-size: 14px;
       font-weight: 650;
+      flex-shrink: 0;
     }
 
     .qty-btn {
@@ -344,10 +542,95 @@
       background-color: var(--surface);
       border: 1px solid var(--sand);
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
       font-size: 14px;
       line-height: 1.5;
       color: var(--muted);
+    }
+
+    .admin-form {
+      background-color: var(--surface);
+      border: 1px solid var(--accent);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-form.is-visible { display: flex; }
+    .admin-form-title { font-size: 15px; font-weight: 650; }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--sand);
+      border-radius: 10px;
+      background-color: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .field-textarea { min-height: 70px; resize: vertical; }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px dashed var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .file-label input { display: none; }
+
+    .preview-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preview-strip img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--sand);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-top: 4px;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(20, 26, 23, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .lightbox.is-open { display: flex; }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 12px;
+      object-fit: contain;
     }
 
     .order-bar {
@@ -420,9 +703,21 @@
         <div class="mini-city">Усть-Каменогорск · Всё своё рядом</div>
       </div>
       <div class="top-actions">
+        <button type="button" class="admin-toggle-btn" id="adminToggleBtn">Админ</button>
         <button type="button" class="install-btn" id="installBtn">Скачать</button>
       </div>
     </header>
+
+    <div class="admin-banner" id="adminBanner">
+      <div class="admin-banner-row">
+        <strong>Режим админа включён</strong>
+        <span id="syncStatus" class="sync-status">Firestore: sat-new-dded0</span>
+      </div>
+      <div class="admin-banner-actions">
+        <button type="button" class="btn-outline" id="exportDataBtn">Скопировать JSON</button>
+        <button type="button" class="btn-outline" id="resetDataBtn">Сбросить к базе</button>
+      </div>
+    </div>
 
     <section class="screen is-active" id="screenHome">
       <div class="intro-box">
@@ -435,7 +730,24 @@
 
     <section class="screen" id="screenSection">
       <button type="button" class="back-btn" id="backToHomeBtn">← Все разделы</button>
-      <h1 class="section-title" id="sectionTitle"></h1>
+      <div class="section-header">
+        <h1 class="section-title" id="sectionTitle"></h1>
+        <button type="button" class="btn-primary" id="openVendorFormBtn" style="display:none;">+ Добавить</button>
+      </div>
+
+      <form class="admin-form" id="vendorForm">
+        <div class="admin-form-title">Новое заведение в этот раздел</div>
+        <input class="field-input" id="vName" placeholder="Название (например, Berry Box)" required />
+        <input class="field-input" id="vMinPrice" placeholder="Цена от (например, от 6 500 ₸)" />
+        <input class="field-input" id="vPhone" placeholder="WhatsApp без + (например, 77051234567)" />
+        <input class="field-input" id="vInsta" placeholder="Ссылка на Instagram (https://instagram.com/...)" />
+        <textarea class="field-textarea" id="vDesc" placeholder="Короткое описание"></textarea>
+        <div class="form-actions">
+          <button type="button" class="btn-outline" id="cancelVendorFormBtn">Отмена</button>
+          <button type="submit" class="btn-primary">Сохранить</button>
+        </div>
+      </form>
+
       <div class="vendors-list" id="vendorsList"></div>
     </section>
 
@@ -445,11 +757,47 @@
         <h1 class="vendor-name" id="vendorDetailName"></h1>
         <div class="vendor-city">Усть-Каменогорск</div>
         <p class="vendor-desc" id="vendorDetailDesc" style="margin-top: 10px;"></p>
+        <div id="vendorDetailLinks"></div>
       </div>
-      <div class="menu-label">Меню и прайс-лист</div>
+
+      <div class="block-header">
+        <div class="menu-label">Прайс-листы</div>
+        <label class="btn-primary" id="addPricePhotoBtn" style="display:none; cursor:pointer;">
+          + Фото прайса
+          <input type="file" id="pricePhotoInput" accept="image/*" multiple style="display:none;" />
+        </label>
+      </div>
+      <div id="pricePhotosWrap"></div>
+
+      <div class="block-header">
+        <div class="menu-label">Меню композиций</div>
+        <button type="button" class="btn-primary" id="openMenuFormBtn" style="display:none;">+ Позиция</button>
+      </div>
+
+      <form class="admin-form" id="menuForm">
+        <div class="admin-form-title">Новая позиция / композиция</div>
+        <input class="field-input" id="mTitle" placeholder="Название (например, Бокс 12 шт)" required />
+        <input class="field-input" id="mPrice" type="number" min="0" placeholder="Цена в тенге (например, 8500)" required />
+        <textarea class="field-textarea" id="mDesc" placeholder="Описание (например, молочный шоколад, декор)"></textarea>
+        <input class="field-input" id="mInsta" placeholder="Ссылка на пост/страницу Instagram (необязательно)" />
+        <label class="file-label">
+          + Выбрать фото (можно несколько)
+          <input type="file" id="mPhotos" accept="image/*" multiple />
+        </label>
+        <div class="preview-strip" id="mPhotosPreview"></div>
+        <div class="form-actions">
+          <button type="button" class="btn-outline" id="cancelMenuFormBtn">Отмена</button>
+          <button type="submit" class="btn-primary">Сохранить</button>
+        </div>
+      </form>
+
       <div class="menu-list" id="menuList"></div>
     </section>
   </main>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="Просмотр фото" />
+  </div>
 
   <div class="order-bar" id="orderBar">
     <div class="order-bar-inner">
@@ -461,11 +809,34 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
     (function () {
       const TOTAL_SEC = 7;
+      const STORAGE_KEY = "sat_catalog_v2";
 
-      const data = [
+      const firebaseConfig = {
+        apiKey: "AIzaSyB_KXVPlIALcE71u85qPbAqQEteUXa1jAc",
+        authDomain: "sat-new-dded0.firebaseapp.com",
+        projectId: "sat-new-dded0",
+        storageBucket: "sat-new-dded0.firebasestorage.app",
+        messagingSenderId: "842348636822",
+        appId: "1:842348636822:web:78a5abffea26e4aae3b0b7",
+        measurementId: "G-F6BGKJQ5VT"
+      };
+
+      const fbApp = initializeApp(firebaseConfig);
+      const db = getFirestore(fbApp);
+      const catalogDocRef = doc(db, "sat_catalog", "main");
+
+      const defaultData = [
         {
           id: "strawberry",
           title: "Клубника и боксы",
@@ -504,11 +875,72 @@
         }
       ];
 
+      function normalizeUrl(raw) {
+        const s = (raw || "").trim();
+        if (!s) return "";
+        if (s.startsWith("@")) return "https://instagram.com/" + s.slice(1);
+        if (!/^https?:\/\//i.test(s)) return "https://" + s;
+        return s;
+      }
+
+      function readFileAsDataUrl(file) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const maxSide = 900;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+                else { w = Math.round((w * maxSide) / h); h = maxSide; }
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL("image/jpeg", 0.72));
+            };
+            img.onerror = () => resolve(e.target.result);
+            img.src = e.target.result;
+          };
+          reader.onerror = () => resolve(null);
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function loadLocalData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(defaultData));
+      }
+
+      function saveLocalData(arr) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+        } catch (e) {}
+      }
+
+      let data = loadLocalData();
+      let isAdmin = false;
+      let pendingMenuPhotos = [];
+
       const splash = document.getElementById("splash");
       const progressFill = document.getElementById("progressFill");
       const timerLabel = document.getElementById("timerLabel");
       const skipBtn = document.getElementById("skipBtn");
       const installBtn = document.getElementById("installBtn");
+      const adminToggleBtn = document.getElementById("adminToggleBtn");
+      const adminBanner = document.getElementById("adminBanner");
+      const syncStatus = document.getElementById("syncStatus");
+      const exportDataBtn = document.getElementById("exportDataBtn");
+      const resetDataBtn = document.getElementById("resetDataBtn");
       const app = document.getElementById("app");
 
       const screenHome = document.getElementById("screenHome");
@@ -517,11 +949,27 @@
 
       const sectionsGrid = document.getElementById("sectionsGrid");
       const sectionTitle = document.getElementById("sectionTitle");
+      const openVendorFormBtn = document.getElementById("openVendorFormBtn");
+      const vendorForm = document.getElementById("vendorForm");
+      const cancelVendorFormBtn = document.getElementById("cancelVendorFormBtn");
       const vendorsList = document.getElementById("vendorsList");
 
       const vendorDetailName = document.getElementById("vendorDetailName");
       const vendorDetailDesc = document.getElementById("vendorDetailDesc");
+      const vendorDetailLinks = document.getElementById("vendorDetailLinks");
+      const addPricePhotoBtn = document.getElementById("addPricePhotoBtn");
+      const pricePhotoInput = document.getElementById("pricePhotoInput");
+      const pricePhotosWrap = document.getElementById("pricePhotosWrap");
+
+      const openMenuFormBtn = document.getElementById("openMenuFormBtn");
+      const menuForm = document.getElementById("menuForm");
+      const cancelMenuFormBtn = document.getElementById("cancelMenuFormBtn");
+      const mPhotosInput = document.getElementById("mPhotos");
+      const mPhotosPreview = document.getElementById("mPhotosPreview");
       const menuList = document.getElementById("menuList");
+
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
 
       const orderBar = document.getElementById("orderBar");
       const orderCount = document.getElementById("orderCount");
@@ -535,6 +983,52 @@
       let currentVendor = null;
       let cart = {};
       let deferredPrompt = null;
+
+      function setSyncLabel(text) {
+        if (syncStatus) syncStatus.textContent = text;
+      }
+
+      async function saveData() {
+        saveLocalData(data);
+        setSyncLabel("Сохранение в Firestore...");
+        try {
+          await setDoc(catalogDocRef, { sections: data, updatedAt: Date.now() });
+          setSyncLabel("Сохранено в Firestore");
+        } catch (err) {
+          console.error(err);
+          setSyncLabel("Ошибка Firestore (проверь Rules)");
+          alert("Не удалось сохранить в Firestore: проверь вкладку «Правила» в базе данных Firebase.");
+        }
+      }
+
+      async function syncFromFirestore() {
+        try {
+          const snap = await getDoc(catalogDocRef);
+          if (snap.exists() && Array.isArray(snap.data().sections)) {
+            data = snap.data().sections;
+            saveLocalData(data);
+            setSyncLabel("Синхронизировано с Firestore");
+            renderHome();
+            if (currentSection) {
+              currentSection = data.find((s) => s.id === currentSection.id) || null;
+              if (currentSection && screenSection.classList.contains("is-active")) renderVendors();
+            }
+            if (currentVendor && currentSection) {
+              currentVendor = (currentSection.vendors || []).find((v) => v.id === currentVendor.id) || null;
+              if (currentVendor && screenVendor.classList.contains("is-active")) {
+                renderPricePhotos();
+                renderMenu();
+              }
+            }
+          } else {
+            await setDoc(catalogDocRef, { sections: data, updatedAt: Date.now() });
+            setSyncLabel("Коллекция создана в Firestore");
+          }
+        } catch (err) {
+          console.error(err);
+          setSyncLabel("Локальный кэш (проверь Rules Firestore)");
+        }
+      }
 
       function formatPrice(num) {
         return Number(num || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
@@ -572,6 +1066,25 @@
         }, 1000);
       }
 
+      function updateAdminUI() {
+        adminToggleBtn.classList.toggle("is-on", isAdmin);
+        adminToggleBtn.textContent = isAdmin ? "Выйти" : "Админ";
+        adminBanner.classList.toggle("is-visible", isAdmin);
+        openVendorFormBtn.style.display = isAdmin ? "inline-flex" : "none";
+        addPricePhotoBtn.style.display = isAdmin ? "inline-flex" : "none";
+        openMenuFormBtn.style.display = isAdmin ? "inline-flex" : "none";
+        if (!isAdmin) {
+          vendorForm.classList.remove("is-visible");
+          menuForm.classList.remove("is-visible");
+        }
+        renderHome();
+        if (currentSection && screenSection.classList.contains("is-active")) renderVendors();
+        if (currentVendor && screenVendor.classList.contains("is-active")) {
+          renderPricePhotos();
+          renderMenu();
+        }
+      }
+
       function showScreen(target) {
         [screenHome, screenSection, screenVendor].forEach((el) => el.classList.toggle("is-active", el === target));
         window.scrollTo(0, 0);
@@ -579,16 +1092,42 @@
       }
 
       function renderHome() {
-        if (!Array.isArray(data) || data.length === 0) {
-          sectionsGrid.innerHTML =
-            '<div class="empty-state" style="grid-column: 1 / -1;">Разделы пока не добавлены.</div>';
-          return;
-        }
-        sectionsGrid.innerHTML = data.map((sec) =>
-          `<button type="button" class="section-card" data-section="${sec.id}">
+        sectionsGrid.innerHTML = data.map((sec) => {
+          const count = (sec.vendors || []).length;
+          const countHtml = (isAdmin || count > 0)
+            ? `<span class="section-card-count">${count === 0 ? "Пусто" : count + " карточ."}</span>`
+            : "";
+          return `<button type="button" class="section-card" data-section="${sec.id}">
             <span class="section-card-title">${sec.title}</span>
             <span class="section-card-sub">${sec.sub || ""}</span>
-          </button>`
+            ${countHtml}
+          </button>`;
+        }).join("");
+      }
+
+      function renderVendors() {
+        if (!currentSection) return;
+        const vendors = currentSection.vendors || [];
+        if (vendors.length === 0) {
+          vendorsList.innerHTML = '<div class="empty-state">В этом разделе пока нет карточек.</div>';
+          return;
+        }
+        vendorsList.innerHTML = vendors.map((v) =>
+          `<article class="vendor-card">
+            <div>
+              <h2 class="vendor-name">${v.name}</h2>
+              <div class="vendor-city">Усть-Каменогорск</div>
+              <p class="vendor-desc" style="margin-top:8px;">${v.shortDesc || ""}</p>
+              ${v.insta ? `<a class="ig-link" href="${normalizeUrl(v.insta)}" target="_blank" rel="noopener">Instagram ↗</a>` : ""}
+            </div>
+            <div class="vendor-footer">
+              <span class="vendor-price">${v.minPrice || ""}</span>
+              <div class="btn-row">
+                ${isAdmin ? `<button type="button" class="btn-danger-soft" data-del-vendor="${v.id}">Удалить</button>` : ""}
+                <button type="button" class="btn-primary-soft" data-vendor="${v.id}">Открыть</button>
+              </div>
+            </div>
+          </article>`
         ).join("");
       }
 
@@ -597,25 +1136,9 @@
         if (!currentSection) return;
         currentVendor = null;
         cart = {};
+        vendorForm.classList.remove("is-visible");
         sectionTitle.textContent = currentSection.title;
-        const vendors = currentSection.vendors || [];
-        if (vendors.length === 0) {
-          vendorsList.innerHTML = '<div class="empty-state">В этом разделе пока нет карточек.</div>';
-        } else {
-          vendorsList.innerHTML = vendors.map((v) =>
-            `<article class="vendor-card">
-              <div>
-                <h2 class="vendor-name">${v.name}</h2>
-                <div class="vendor-city">Усть-Каменогорск</div>
-                <p class="vendor-desc" style="margin-top:8px;">${v.shortDesc || ""}</p>
-              </div>
-              <div class="vendor-footer">
-                <span class="vendor-price">${v.minPrice || ""}</span>
-                <button type="button" class="btn-primary-soft" data-vendor="${v.id}">Открыть меню</button>
-              </div>
-            </article>`
-          ).join("");
-        }
+        renderVendors();
         showScreen(screenSection);
       }
 
@@ -624,22 +1147,56 @@
         currentVendor = (currentSection.vendors || []).find((v) => v.id === vendorId);
         if (!currentVendor) return;
         cart = {};
+        pendingMenuPhotos = [];
+        mPhotosPreview.innerHTML = "";
+        menuForm.classList.remove("is-visible");
         vendorDetailName.textContent = currentVendor.name;
         vendorDetailDesc.textContent = currentVendor.fullDesc || currentVendor.shortDesc || "";
+        vendorDetailLinks.innerHTML = currentVendor.insta
+          ? `<a class="ig-link" href="${normalizeUrl(currentVendor.insta)}" target="_blank" rel="noopener">Перейти в Instagram ↗</a>`
+          : "";
+        renderPricePhotos();
         renderMenu();
         showScreen(screenVendor);
+      }
+
+      function renderPricePhotos() {
+        if (!currentVendor) return;
+        const photos = currentVendor.pricePhotos || [];
+        if (photos.length === 0) {
+          pricePhotosWrap.innerHTML = '<div class="empty-state">Фото прайс-листов пока не добавлены.</div>';
+          return;
+        }
+        pricePhotosWrap.innerHTML = `<div class="photo-grid">` + photos.map((p, idx) =>
+          `<div class="photo-card">
+            <img src="${p.src}" alt="Прайс-лист ${idx + 1}" data-zoom="${p.src}" />
+            ${isAdmin ? `<button type="button" class="photo-del-btn" data-del-price="${idx}" title="Удалить фото">×</button>` : ""}
+          </div>`
+        ).join("") + `</div>`;
       }
 
       function renderMenu() {
         if (!currentVendor) return;
         const items = currentVendor.menu || [];
         if (items.length === 0) {
-          menuList.innerHTML = '<div class="empty-state">Позиции ещё не добавлены.</div>';
+          menuList.innerHTML = '<div class="empty-state">Композиции ещё не добавлены.</div>';
           updateOrderBar();
           return;
         }
         menuList.innerHTML = items.map((item) => {
           const qty = cart[item.id] || 0;
+          const photos = item.photos || [];
+          const mainThumb = photos.length > 0
+            ? `<img class="menu-item-thumb" src="${photos[0]}" alt="${item.title}" data-zoom="${photos[0]}" />`
+            : "";
+          const extraThumbs = photos.length > 1
+            ? `<div class="menu-item-photos">` + photos.slice(1).map((src) =>
+                `<img src="${src}" alt="" data-zoom="${src}" />`
+              ).join("") + `</div>`
+            : "";
+          const instaHtml = item.insta
+            ? `<a class="ig-link" href="${normalizeUrl(item.insta)}" target="_blank" rel="noopener" style="margin-top:4px; align-self:flex-start;">Instagram ↗</a>`
+            : "";
           const actionHtml = qty === 0
             ? `<button type="button" class="add-btn" data-add="${item.id}">Добавить</button>`
             : `<div class="qty-control">
@@ -648,12 +1205,20 @@
                 <button type="button" class="qty-btn" data-inc="${item.id}">+</button>
               </div>`;
           return `<div class="menu-item">
-            <div class="menu-item-info">
-              <div class="menu-item-title">${item.title}</div>
-              <div class="menu-item-desc">${item.desc || ""}</div>
-              <div class="menu-item-price">${formatPrice(item.price)}</div>
+            <div class="menu-item-left">
+              ${mainThumb}
+              <div class="menu-item-info">
+                <div class="menu-item-title">${item.title}</div>
+                ${item.desc ? `<div class="menu-item-desc">${item.desc}</div>` : ""}
+                <div class="menu-item-price">${formatPrice(item.price)}</div>
+                ${extraThumbs}
+                ${instaHtml}
+              </div>
             </div>
-            ${actionHtml}
+            <div class="btn-row" style="flex-direction:column; align-items:flex-end;">
+              ${isAdmin ? `<button type="button" class="btn-danger-soft" data-del-item="${item.id}">Удалить</button>` : ""}
+              ${actionHtml}
+            </div>
           </div>`;
         }).join("");
         updateOrderBar();
@@ -682,8 +1247,148 @@
         orderBar.classList.add("is-visible");
       }
 
+      adminToggleBtn.addEventListener("click", () => {
+        isAdmin = !isAdmin;
+        updateAdminUI();
+      });
+
+      exportDataBtn.addEventListener("click", async () => {
+        const json = JSON.stringify(data, null, 2);
+        try {
+          await navigator.clipboard.writeText(json);
+          exportDataBtn.textContent = "Скопировано!";
+          setTimeout(() => { exportDataBtn.textContent = "Скопировать JSON"; }, 1800);
+        } catch (e) {
+          prompt("Скопируй JSON:", json);
+        }
+      });
+
+      resetDataBtn.addEventListener("click", async () => {
+        if (!confirm("Сбросить все добавленные карточки и фото в базе?")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        data = JSON.parse(JSON.stringify(defaultData));
+        currentSection = null;
+        currentVendor = null;
+        cart = {};
+        await saveData();
+        renderHome();
+        showScreen(screenHome);
+      });
+
+      openVendorFormBtn.addEventListener("click", () => vendorForm.classList.toggle("is-visible"));
+      cancelVendorFormBtn.addEventListener("click", () => {
+        vendorForm.reset();
+        vendorForm.classList.remove("is-visible");
+      });
+
+      vendorForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!currentSection) return;
+        const name = document.getElementById("vName").value.trim();
+        if (!name) return;
+        const minPrice = document.getElementById("vMinPrice").value.trim();
+        const phone = document.getElementById("vPhone").value.replace(/\D/g, "");
+        const insta = document.getElementById("vInsta").value.trim();
+        const desc = document.getElementById("vDesc").value.trim();
+        currentSection.vendors.push({
+          id: "v_" + Date.now(),
+          name,
+          minPrice,
+          phone,
+          insta,
+          shortDesc: desc,
+          fullDesc: desc,
+          pricePhotos: [],
+          menu: []
+        });
+        vendorForm.reset();
+        vendorForm.classList.remove("is-visible");
+        renderVendors();
+        renderHome();
+        await saveData();
+      });
+
+      pricePhotoInput.addEventListener("change", async (e) => {
+        if (!currentVendor) return;
+        const files = Array.from(e.target.files || []);
+        if (files.length === 0) return;
+        currentVendor.pricePhotos = currentVendor.pricePhotos || [];
+        for (const file of files) {
+          const src = await readFileAsDataUrl(file);
+          if (src) currentVendor.pricePhotos.push({ src });
+        }
+        pricePhotoInput.value = "";
+        renderPricePhotos();
+        await saveData();
+      });
+
+      pricePhotosWrap.addEventListener("click", async (e) => {
+        const delBtn = e.target.closest("[data-del-price]");
+        if (delBtn && currentVendor) {
+          const idx = Number(delBtn.dataset.delPrice);
+          currentVendor.pricePhotos.splice(idx, 1);
+          renderPricePhotos();
+          await saveData();
+          return;
+        }
+        const img = e.target.closest("[data-zoom]");
+        if (img) {
+          lightboxImg.src = img.dataset.zoom;
+          lightbox.classList.add("is-open");
+        }
+      });
+
+      openMenuFormBtn.addEventListener("click", () => menuForm.classList.toggle("is-visible"));
+      cancelMenuFormBtn.addEventListener("click", () => {
+        menuForm.reset();
+        pendingMenuPhotos = [];
+        mPhotosPreview.innerHTML = "";
+        menuForm.classList.remove("is-visible");
+      });
+
+      mPhotosInput.addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        for (const file of files) {
+          const src = await readFileAsDataUrl(file);
+          if (src) pendingMenuPhotos.push(src);
+        }
+        mPhotosPreview.innerHTML = pendingMenuPhotos.map((src) => `<img src="${src}" alt="" />`).join("");
+        mPhotosInput.value = "";
+      });
+
+      menuForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!currentVendor) return;
+        const title = document.getElementById("mTitle").value.trim();
+        const price = Number(document.getElementById("mPrice").value);
+        if (!title || isNaN(price)) return;
+        const desc = document.getElementById("mDesc").value.trim();
+        const insta = document.getElementById("mInsta").value.trim();
+        currentVendor.menu = currentVendor.menu || [];
+        currentVendor.menu.push({
+          id: "m_" + Date.now(),
+          title,
+          price,
+          desc,
+          insta,
+          photos: pendingMenuPhotos.slice()
+        });
+        menuForm.reset();
+        pendingMenuPhotos = [];
+        mPhotosPreview.innerHTML = "";
+        menuForm.classList.remove("is-visible");
+        renderMenu();
+        await saveData();
+      });
+
+      lightbox.addEventListener("click", () => lightbox.classList.remove("is-open"));
+
       whatsappBtn.addEventListener("click", () => {
-        if (!currentVendor || !currentVendor.phone) return;
+        if (!currentVendor) return;
+        if (!currentVendor.phone) {
+          alert("Для этого заведения не указан номер WhatsApp.");
+          return;
+        }
         const lines = [`Здравствуйте! Заказ через SÄT (${currentVendor.name}):`, ""];
         let totalSum = 0;
         (currentVendor.menu || []).forEach((item) => {
@@ -703,12 +1408,36 @@
         if (btn) openSection(btn.dataset.section);
       });
 
-      vendorsList.addEventListener("click", (e) => {
+      vendorsList.addEventListener("click", async (e) => {
+        if (e.target.closest(".ig-link")) return;
+        const delBtn = e.target.closest("[data-del-vendor]");
+        if (delBtn && currentSection) {
+          currentSection.vendors = currentSection.vendors.filter((v) => v.id !== delBtn.dataset.delVendor);
+          renderVendors();
+          renderHome();
+          await saveData();
+          return;
+        }
         const btn = e.target.closest("[data-vendor]");
         if (btn) openVendor(btn.dataset.vendor);
       });
 
-      menuList.addEventListener("click", (e) => {
+      menuList.addEventListener("click", async (e) => {
+        const img = e.target.closest("[data-zoom]");
+        if (img) {
+          lightboxImg.src = img.dataset.zoom;
+          lightbox.classList.add("is-open");
+          return;
+        }
+        const delItemBtn = e.target.closest("[data-del-item]");
+        if (delItemBtn && currentVendor) {
+          const id = delItemBtn.dataset.delItem;
+          currentVendor.menu = currentVendor.menu.filter((m) => m.id !== id);
+          delete cart[id];
+          renderMenu();
+          await saveData();
+          return;
+        }
         const addBtn = e.target.closest("[data-add]");
         const incBtn = e.target.closest("[data-inc]");
         const decBtn = e.target.closest("[data-dec]");
@@ -722,9 +1451,9 @@
         }
       });
 
-      document.getElementById("backToHomeBtn").addEventListener("click", () => { cart = {}; currentVendor = null; showScreen(screenHome); });
-      document.getElementById("homeLogoBtn").addEventListener("click", () => { cart = {}; currentVendor = null; showScreen(screenHome); });
-      document.getElementById("backToSectionBtn").addEventListener("click", () => { cart = {}; currentVendor = null; showScreen(screenSection); });
+      document.getElementById("backToHomeBtn").addEventListener("click", () => { cart = {}; currentVendor = null; renderHome(); showScreen(screenHome); });
+      document.getElementById("homeLogoBtn").addEventListener("click", () => { cart = {}; currentVendor = null; renderHome(); showScreen(screenHome); });
+      document.getElementById("backToSectionBtn").addEventListener("click", () => { cart = {}; currentVendor = null; renderVendors(); showScreen(screenSection); });
 
       skipBtn.addEventListener("click", enterApp);
 
@@ -750,6 +1479,7 @@
 
       renderHome();
       startSplash();
+      syncFromFirestore();
     })();
   </script>
 </body>
