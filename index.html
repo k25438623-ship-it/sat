@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2E7D5B" />
+  <link rel="manifest" href="./manifest.json" />
   <title>SÄT — Усть-Каменогорск</title>
   <style>
     :root {
@@ -135,7 +137,7 @@
       justify-content: space-between;
       padding-bottom: 16px;
       border-bottom: 1px solid var(--sand);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       gap: 10px;
     }
 
@@ -180,7 +182,20 @@
     .mini-city { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .screen { display: none; }
     .screen.is-active { display: block; }
-    .intro-text { font-size: 15px; line-height: 1.5; color: var(--muted); margin-bottom: 20px; }
+
+    .intro-box {
+      background-color: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .intro-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+    }
 
     .back-btn {
       display: inline-flex;
@@ -411,9 +426,11 @@
     </header>
 
     <section class="screen is-active" id="screenHome">
-      <p class="intro-text">
-        Локальный каталог в Усть-Каменогорске — выберите раздел, откройте карточку и соберите заказ напрямую.
-      </p>
+      <div class="intro-box">
+        <p class="intro-text">
+          SÄT — своё рядом в Усть-Каменогорске. Выбирай раздел, смотри позиции и собирай заказ в один клик.
+        </p>
+      </div>
       <div class="sections-grid" id="sectionsGrid"></div>
     </section>
 
@@ -449,8 +466,44 @@
     (function () {
       const TOTAL_SEC = 7;
 
-      // Разделы и карточки добавляешь сюда по мере готовности
-      const data = [];
+      const data = [
+        {
+          id: "strawberry",
+          title: "Клубника и сладкие боксы",
+          sub: "Клубника в шоколаде, сладкие букеты и боксы",
+          vendors: []
+        },
+        {
+          id: "bakery",
+          title: "Выпечка и десерты",
+          sub: "Домашняя и цеховая выпечка, пироги, сдоба, торты",
+          vendors: []
+        },
+        {
+          id: "cafes",
+          title: "Кафе и обеды",
+          sub: "Заведения с горячими блюдами, кофе и полноценной едой",
+          vendors: []
+        },
+        {
+          id: "fastfood",
+          title: "Донеры и фастфуд",
+          sub: "Донерные, бургеры, роллы и быстрая еда с собой",
+          vendors: []
+        },
+        {
+          id: "flowers-gifts",
+          title: "Цветы и подарки",
+          sub: "Букеты, композиции и подарочные наборы",
+          vendors: []
+        },
+        {
+          id: "other",
+          title: "Другое",
+          sub: "Всё остальное локальное в Усть-Каменогорске",
+          vendors: []
+        }
+      ];
 
       const splash = document.getElementById("splash");
       const progressFill = document.getElementById("progressFill");
@@ -530,7 +583,7 @@
       function renderHome() {
         if (!Array.isArray(data) || data.length === 0) {
           sectionsGrid.innerHTML =
-            '<div class="empty-state" style="grid-column: 1 / -1;">Разделы пока не добавлены. Заполни массив <code>data</code> в <strong>index.html</strong>.</div>';
+            '<div class="empty-state" style="grid-column: 1 / -1;">Разделы пока не добавлены.</div>';
           return;
         }
         sectionsGrid.innerHTML = data.map((sec) =>
