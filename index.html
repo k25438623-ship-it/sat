@@ -836,9 +836,7 @@
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
     import {
       getAuth,
-      GoogleAuthProvider,
-      signInWithRedirect,
-      getRedirectResult,
+      signInWithEmailAndPassword,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
@@ -861,7 +859,7 @@
       const fbApp = initializeApp(firebaseConfig);
       const db = getFirestore(fbApp);
       const auth = getAuth(fbApp);
-      const googleProvider = new GoogleAuthProvider();
+      const ADMIN_EMAIL = "admin@sat.kz";
       const catalogDocRef = doc(db, "sat_catalog", "main");
 
       const defaultData = [
@@ -1119,21 +1117,16 @@
         }
       }
 
-      getRedirectResult(auth).catch((err) => {
-        console.error(err);
-        if (err && err.code) {
-          alert("Ошибка входа Google: " + err.code);
-        }
-      });
-
       async function promptAdminLogin() {
+        const password = prompt("Введите пароль администратора:");
+        if (!password) return;
         try {
-          setSyncLabel("Переход к Google...");
-          await signInWithRedirect(auth, googleProvider);
+          setSyncLabel("Вход...");
+          await signInWithEmailAndPassword(auth, ADMIN_EMAIL, password);
         } catch (err) {
           console.error(err);
           setSyncLabel("Только чтение · Firestore");
-          alert("Не удалось перейти к входу через Google. Проверь Authorized domains в Firebase.");
+          alert("Неверный пароль или не создан пользователь " + ADMIN_EMAIL + " в Firebase Authentication.");
         }
       }
 
