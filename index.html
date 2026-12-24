@@ -19,7 +19,12 @@
       --danger-soft: #FCEAE8;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     html, body {
       min-height: 100%;
@@ -27,6 +32,15 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       -webkit-font-smoothing: antialiased;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    input, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
     }
 
     .splash {
@@ -823,7 +837,8 @@
     import {
       getAuth,
       GoogleAuthProvider,
-      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
       signOut,
       onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
@@ -1104,16 +1119,21 @@
         }
       }
 
+      getRedirectResult(auth).catch((err) => {
+        console.error(err);
+        if (err && err.code) {
+          alert("Ошибка входа Google: " + err.code);
+        }
+      });
+
       async function promptAdminLogin() {
         try {
-          setSyncLabel("Вход через Google...");
-          await signInWithPopup(auth, googleProvider);
+          setSyncLabel("Переход к Google...");
+          await signInWithRedirect(auth, googleProvider);
         } catch (err) {
           console.error(err);
           setSyncLabel("Только чтение · Firestore");
-          if (err && err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
-            alert("Не удалось войти через Google. Проверь провайдер Google и Authorized domains в Firebase.");
-          }
+          alert("Не удалось перейти к входу через Google. Проверь Authorized domains в Firebase.");
         }
       }
 
@@ -1124,19 +1144,22 @@
       });
 
       homeLogoBtn.addEventListener("click", () => {
-        cart = {};
-        currentVendor = null;
-        renderHome();
-        showScreen(screenHome);
-
-        if (isAdmin) return;
-        logoTapCount += 1;
-        if (logoTapTimer) clearTimeout(logoTapTimer);
-        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
-        if (logoTapCount >= TAPS_REQUIRED) {
-          logoTapCount = 0;
+        if (!isAdmin) {
+          logoTapCount += 1;
           if (logoTapTimer) clearTimeout(logoTapTimer);
-          promptAdminLogin();
+          logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+          if (logoTapCount >= TAPS_REQUIRED) {
+            logoTapCount = 0;
+            if (logoTapTimer) clearTimeout(logoTapTimer);
+            promptAdminLogin();
+            return;
+          }
+        }
+        if (logoTapCount <= 1) {
+          cart = {};
+          currentVendor = null;
+          renderHome();
+          showScreen(screenHome);
         }
       });
 
