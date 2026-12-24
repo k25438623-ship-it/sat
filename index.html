@@ -149,31 +149,33 @@
       gap: 8px;
     }
 
-    .install-btn, .admin-toggle-btn {
+    .install-btn {
+      display: none;
       padding: 7px 12px;
       border-radius: 9px;
-      border: 1px solid var(--sand);
-      background-color: var(--surface);
-      color: var(--text);
+      border: none;
+      background-color: var(--accent-soft);
+      color: var(--accent);
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
 
-    .install-btn {
-      display: none;
-      border: none;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-    }
-
     .install-btn.is-visible { display: inline-flex; align-items: center; }
 
-    .admin-toggle-btn.is-on {
+    .admin-exit-btn {
+      display: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--accent);
       background-color: var(--accent);
       color: #FFFFFF;
-      border-color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
+
+    .admin-exit-btn.is-visible { display: inline-flex; align-items: center; }
 
     .mini-logo {
       display: inline-flex;
@@ -183,6 +185,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       cursor: pointer;
+      user-select: none;
     }
 
     .mini-dot {
@@ -695,7 +698,7 @@
 
   <main class="app" id="app">
     <header class="top-bar">
-      <div id="homeLogoBtn">
+      <div id="homeLogoBtn" title="Нажмите 5 раз для входа">
         <div class="mini-logo">
           <span>SÄT</span>
           <span class="mini-dot" aria-hidden="true"></span>
@@ -703,7 +706,7 @@
         <div class="mini-city">Усть-Каменогорск · Всё своё рядом</div>
       </div>
       <div class="top-actions">
-        <button type="button" class="admin-toggle-btn" id="adminToggleBtn">Админ</button>
+        <button type="button" class="admin-exit-btn" id="adminExitBtn">Выйти</button>
         <button type="button" class="install-btn" id="installBtn">Скачать</button>
       </div>
     </header>
@@ -817,10 +820,18 @@
       getDoc,
       setDoc
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
 
     (function () {
       const TOTAL_SEC = 7;
       const STORAGE_KEY = "sat_catalog_v2";
+      const TAPS_REQUIRED = 5;
 
       const firebaseConfig = {
         apiKey: "AIzaSyB_KXVPlIALcE71u85qPbAqQEteUXa1jAc",
@@ -834,6 +845,8 @@
 
       const fbApp = initializeApp(firebaseConfig);
       const db = getFirestore(fbApp);
+      const auth = getAuth(fbApp);
+      const googleProvider = new GoogleAuthProvider();
       const catalogDocRef = doc(db, "sat_catalog", "main");
 
       const defaultData = [
@@ -929,6 +942,8 @@
 
       let data = loadLocalData();
       let isAdmin = false;
+      let logoTapCount = 0;
+      let logoTapTimer = null;
       let pendingMenuPhotos = [];
 
       const splash = document.getElementById("splash");
@@ -936,7 +951,8 @@
       const timerLabel = document.getElementById("timerLabel");
       const skipBtn = document.getElementById("skipBtn");
       const installBtn = document.getElementById("installBtn");
-      const adminToggleBtn = document.getElementById("adminToggleBtn");
+      const homeLogoBtn = document.getElementById("homeLogoBtn");
+      const adminExitBtn = document.getElementById("adminExitBtn");
       const adminBanner = document.getElementById("adminBanner");
       const syncStatus = document.getElementById("syncStatus");
       const exportDataBtn = document.getElementById("exportDataBtn");
@@ -990,14 +1006,18 @@
 
       async function saveData() {
         saveLocalData(data);
+        if (!auth.currentUser) {
+          setSyncLabel("Сохранено локально (войди через Google)");
+          return;
+        }
         setSyncLabel("Сохранение в Firestore...");
         try {
           await setDoc(catalogDocRef, { sections: data, updatedAt: Date.now() });
           setSyncLabel("Сохранено в Firestore");
         } catch (err) {
           console.error(err);
-          setSyncLabel("Ошибка Firestore (проверь Rules)");
-          alert("Не удалось сохранить в Firestore: проверь вкладку «Правила» в базе данных Firebase.");
+          setSyncLabel("Ошибка записи (проверь Rules и UID)");
+          alert("Не удалось сохранить в Firestore: проверь Rules по твоему UID и вход через Google.");
         }
       }
 
@@ -1007,7 +1027,7 @@
           if (snap.exists() && Array.isArray(snap.data().sections)) {
             data = snap.data().sections;
             saveLocalData(data);
-            setSyncLabel("Синхронизировано с Firestore");
+            setSyncLabel(auth.currentUser ? `Вошёл: ${auth.currentUser.email}` : "Только чтение · Firestore");
             renderHome();
             if (currentSection) {
               currentSection = data.find((s) => s.id === currentSection.id) || null;
@@ -1020,13 +1040,13 @@
                 renderMenu();
               }
             }
-          } else {
+          } else if (auth.currentUser) {
             await setDoc(catalogDocRef, { sections: data, updatedAt: Date.now() });
             setSyncLabel("Коллекция создана в Firestore");
           }
         } catch (err) {
           console.error(err);
-          setSyncLabel("Локальный кэш (проверь Rules Firestore)");
+          setSyncLabel("Локальный кэш");
         }
       }
 
@@ -1067,8 +1087,7 @@
       }
 
       function updateAdminUI() {
-        adminToggleBtn.classList.toggle("is-on", isAdmin);
-        adminToggleBtn.textContent = isAdmin ? "Выйти" : "Админ";
+        adminExitBtn.classList.toggle("is-visible", isAdmin);
         adminBanner.classList.toggle("is-visible", isAdmin);
         openVendorFormBtn.style.display = isAdmin ? "inline-flex" : "none";
         addPricePhotoBtn.style.display = isAdmin ? "inline-flex" : "none";
@@ -1084,6 +1103,50 @@
           renderMenu();
         }
       }
+
+      async function promptAdminLogin() {
+        try {
+          setSyncLabel("Вход через Google...");
+          await signInWithPopup(auth, googleProvider);
+        } catch (err) {
+          console.error(err);
+          setSyncLabel("Только чтение · Firestore");
+          if (err && err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
+            alert("Не удалось войти через Google. Проверь провайдер Google и Authorized domains в Firebase.");
+          }
+        }
+      }
+
+      onAuthStateChanged(auth, (user) => {
+        isAdmin = Boolean(user);
+        setSyncLabel(user ? `Вошёл: ${user.email}` : "Только чтение · Firestore");
+        updateAdminUI();
+      });
+
+      homeLogoBtn.addEventListener("click", () => {
+        cart = {};
+        currentVendor = null;
+        renderHome();
+        showScreen(screenHome);
+
+        if (isAdmin) return;
+        logoTapCount += 1;
+        if (logoTapTimer) clearTimeout(logoTapTimer);
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+        if (logoTapCount >= TAPS_REQUIRED) {
+          logoTapCount = 0;
+          if (logoTapTimer) clearTimeout(logoTapTimer);
+          promptAdminLogin();
+        }
+      });
+
+      adminExitBtn.addEventListener("click", async () => {
+        try {
+          await signOut(auth);
+        } catch (e) {}
+        isAdmin = false;
+        updateAdminUI();
+      });
 
       function showScreen(target) {
         [screenHome, screenSection, screenVendor].forEach((el) => el.classList.toggle("is-active", el === target));
@@ -1246,11 +1309,6 @@
         orderTotal.textContent = formatPrice(totalSum);
         orderBar.classList.add("is-visible");
       }
-
-      adminToggleBtn.addEventListener("click", () => {
-        isAdmin = !isAdmin;
-        updateAdminUI();
-      });
 
       exportDataBtn.addEventListener("click", async () => {
         const json = JSON.stringify(data, null, 2);
@@ -1452,7 +1510,6 @@
       });
 
       document.getElementById("backToHomeBtn").addEventListener("click", () => { cart = {}; currentVendor = null; renderHome(); showScreen(screenHome); });
-      document.getElementById("homeLogoBtn").addEventListener("click", () => { cart = {}; currentVendor = null; renderHome(); showScreen(screenHome); });
       document.getElementById("backToSectionBtn").addEventListener("click", () => { cart = {}; currentVendor = null; renderVendors(); showScreen(screenSection); });
 
       skipBtn.addEventListener("click", enterApp);
