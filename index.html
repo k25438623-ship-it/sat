@@ -37,7 +37,7 @@
       -webkit-touch-callout: none;
     }
 
-    input, textarea {
+    input, textarea, select {
       -webkit-user-select: text;
       user-select: text;
       -webkit-touch-callout: default;
@@ -140,7 +140,7 @@
 
     .app {
       display: none;
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 20px 16px 110px;
     }
@@ -328,15 +328,64 @@
       gap: 12px;
     }
 
+    .vendor-card-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .vendor-cover-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--sand);
+    }
+
     .vendor-name { font-size: 18px; font-weight: 650; }
     .vendor-city { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .vendor-desc { font-size: 14px; line-height: 1.45; color: var(--muted); }
+
+    .tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--sand);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .meta-row strong {
+      color: var(--muted);
+      font-weight: 600;
+      margin-right: 4px;
+    }
 
     .ig-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 8px;
       padding: 6px 12px;
       border-radius: 9px;
       background-color: var(--sand);
@@ -347,6 +396,13 @@
     }
     .ig-link:hover { background-color: var(--accent-soft); color: var(--accent); }
 
+    .links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
     .vendor-footer {
       display: flex;
       align-items: center;
@@ -354,6 +410,7 @@
       padding-top: 12px;
       border-top: 1px solid var(--sand);
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .vendor-price { font-size: 14px; font-weight: 600; }
@@ -409,7 +466,30 @@
       border: 1px solid var(--sand);
       border-radius: 18px;
       padding: 20px;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
+    }
+
+    .vendor-hero-cover {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      border: 1px solid var(--sand);
+    }
+
+    .article-box {
+      background-color: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 16px;
+      padding: 18px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-bottom: 16px;
     }
 
     .block-header {
@@ -417,7 +497,8 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
-      margin-top: 18px;
+      margin-top: 20px;
+      gap: 8px;
     }
 
     .menu-label {
@@ -501,7 +582,7 @@
 
     .menu-item-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .menu-item-title { font-size: 15px; font-weight: 600; }
-    .menu-item-desc { font-size: 13px; color: var(--muted); line-height: 1.35; }
+    .menu-item-desc { font-size: 13px; color: var(--muted); line-height: 1.35; white-space: pre-wrap; }
     .menu-item-price { font-size: 14px; font-weight: 650; margin-top: 2px; }
 
     .menu-item-photos {
@@ -565,6 +646,7 @@
       color: var(--muted);
     }
 
+    /* Full Vendor Editor Form with Tabs */
     .admin-form {
       background-color: var(--surface);
       border: 1px solid var(--accent);
@@ -573,11 +655,52 @@
       margin-bottom: 16px;
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .admin-form.is-visible { display: flex; }
-    .admin-form-title { font-size: 15px; font-weight: 650; }
+    .admin-form-title { font-size: 16px; font-weight: 650; }
+
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .tab-btn {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--sand);
+      background-color: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .tab-pane {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tab-pane.is-active { display: flex; }
+
+    .field-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: -4px;
+    }
 
     .field-input, .field-textarea {
       width: 100%;
@@ -590,7 +713,15 @@
       font-size: 14px;
     }
 
-    .field-textarea { min-height: 70px; resize: vertical; }
+    .field-textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+    .field-textarea.is-huge { min-height: 260px; }
+
+    .word-counter {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+      margin-top: -6px;
+    }
 
     .file-label {
       display: inline-flex;
@@ -615,19 +746,45 @@
       flex-wrap: wrap;
     }
 
-    .preview-strip img {
-      width: 56px;
-      height: 56px;
+    .preview-item {
+      position: relative;
+      display: inline-block;
+    }
+
+    .preview-item img {
+      width: 64px;
+      height: 64px;
       border-radius: 8px;
       object-fit: cover;
       border: 1px solid var(--sand);
+      display: block;
+    }
+
+    .preview-del {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--danger);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .form-actions {
       display: flex;
       gap: 8px;
       justify-content: flex-end;
-      margin-top: 4px;
+      margin-top: 6px;
+      padding-top: 10px;
+      border-top: 1px solid var(--sand);
     }
 
     .lightbox {
@@ -665,7 +822,7 @@
     .order-bar.is-visible { display: block; }
 
     .order-bar-inner {
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -728,18 +885,18 @@
     <div class="admin-banner" id="adminBanner">
       <div class="admin-banner-row">
         <strong>Режим админа включён</strong>
-        <span id="syncStatus" class="sync-status">Firestore: sat-new-dded0</span>
+        <span id="syncStatus" class="sync-status">Firestore: sat_vendors</span>
       </div>
       <div class="admin-banner-actions">
         <button type="button" class="btn-outline" id="exportDataBtn">Скопировать JSON</button>
-        <button type="button" class="btn-outline" id="resetDataBtn">Сбросить к базе</button>
+        <button type="button" class="btn-outline" id="refreshBtn">Обновить из базы</button>
       </div>
     </div>
 
     <section class="screen is-active" id="screenHome">
       <div class="intro-box">
         <p class="intro-text">
-          SÄT — своё рядом в Усть-Каменогорске. Выбирай раздел, смотри позиции и собирай заказ в один клик.
+          SÄT — своё рядом в Усть-Каменогорске. Выбирай раздел, смотри подробные карточки, прайс-листы и собирай заказ в один клик.
         </p>
       </div>
       <div class="sections-grid" id="sectionsGrid"></div>
@@ -749,19 +906,84 @@
       <button type="button" class="back-btn" id="backToHomeBtn">← Все разделы</button>
       <div class="section-header">
         <h1 class="section-title" id="sectionTitle"></h1>
-        <button type="button" class="btn-primary" id="openVendorFormBtn" style="display:none;">+ Добавить</button>
+        <button type="button" class="btn-primary" id="openVendorFormBtn" style="display:none;">+ Добавить карточку</button>
       </div>
 
+      <!-- Полноценный конструктор карточки заведения -->
       <form class="admin-form" id="vendorForm">
-        <div class="admin-form-title">Новое заведение в этот раздел</div>
-        <input class="field-input" id="vName" placeholder="Название (например, Berry Box)" required />
-        <input class="field-input" id="vMinPrice" placeholder="Цена от (например, от 6 500 ₸)" />
-        <input class="field-input" id="vPhone" placeholder="WhatsApp без + (например, 77051234567)" />
-        <input class="field-input" id="vInsta" placeholder="Ссылка на Instagram (https://instagram.com/...)" />
-        <textarea class="field-textarea" id="vDesc" placeholder="Короткое описание"></textarea>
+        <div class="admin-form-title" id="vendorFormTitle">Новое заведение</div>
+
+        <div class="tabs-bar" id="vendorTabs">
+          <button type="button" class="tab-btn is-active" data-tab="tabBasic">Основное</button>
+          <button type="button" class="tab-btn" data-tab="tabArticle">Описание / Статья</button>
+          <button type="button" class="tab-btn" data-tab="tabPrice">Прайс-лист</button>
+        </div>
+
+        <div class="tab-pane is-active" id="tabBasic">
+          <label class="field-label">Название *</label>
+          <input class="field-input" id="vName" placeholder="Например, Berry Box" required />
+
+          <label class="field-label">Короткий анонс (виден в списке)</label>
+          <input class="field-input" id="vShortDesc" placeholder="Клубника в шоколаде, букеты и боксы на заказ" />
+
+          <label class="field-label">Цена от</label>
+          <input class="field-input" id="vMinPrice" placeholder="Например, от 6 500 ₸" />
+
+          <label class="field-label">WhatsApp без +</label>
+          <input class="field-input" id="vPhone" placeholder="Например, 77051234567" />
+
+          <label class="field-label">Телефон для звонка (необязательно)</label>
+          <input class="field-input" id="vCallPhone" placeholder="+7 705 123 45 67" />
+
+          <label class="field-label">Instagram (ссылка или @ник)</label>
+          <input class="field-input" id="vInsta" placeholder="https://instagram.com/..." />
+
+          <label class="field-label">Адрес / район (Усть-Каменогорск)</label>
+          <input class="field-input" id="vAddress" placeholder="Например, КШТ, ул. Казахстан, 100" />
+
+          <label class="field-label">Ссылка на 2ГИС / карту</label>
+          <input class="field-input" id="vMapUrl" placeholder="https://2gis.kz/..." />
+
+          <label class="field-label">График работы</label>
+          <input class="field-input" id="vHours" placeholder="Ежедневно 09:00–22:00" />
+
+          <label class="field-label">Доставка и самовывоз</label>
+          <input class="field-input" id="vDelivery" placeholder="Доставка по городу от 1 000 ₸, самовывоз бесплатно" />
+
+          <label class="field-label">Оплата</label>
+          <input class="field-input" id="vPayment" placeholder="Kaspi QR, перевод, наличные" />
+
+          <label class="field-label">Метки / теги (через запятую)</label>
+          <input class="field-input" id="vTags" placeholder="Халал, Предзаказ, Kaspi QR, Акция" />
+
+          <label class="field-label">Обложка заведения</label>
+          <label class="file-label">
+            + Загрузить главное фото (обложку)
+            <input type="file" id="vCoverInput" accept="image/*" />
+          </label>
+          <div class="preview-strip" id="vCoverPreview"></div>
+        </div>
+
+        <div class="tab-pane" id="tabArticle">
+          <label class="field-label">Подробное описание, условия, история, акции (можно 20 000+ слов)</label>
+          <textarea class="field-textarea is-huge" id="vFullDesc" placeholder="Пиши или вставляй любой объём текста с абзацами — каждое заведение сохраняется отдельным документом в Firestore (лимит ~1 МБ на одну карточку)."></textarea>
+          <div class="word-counter" id="vWordCounter">0 слов · 0 символов</div>
+        </div>
+
+        <div class="tab-pane" id="tabPrice">
+          <label class="field-label">Текстовый прайс-лист (необязательно)</label>
+          <textarea class="field-textarea is-huge" id="vPriceText" placeholder="Например:&#10;• Бокс 9 шт — 6 500 ₸&#10;• Бокс 12 шт — 8 500 ₸&#10;• Надпись на коробке — бесплатно"></textarea>
+          <label class="field-label">Фото прайс-листов (можно загрузить сразу несколько)</label>
+          <label class="file-label">
+            + Добавить фото прайса
+            <input type="file" id="vPricePhotosInput" accept="image/*" multiple />
+          </label>
+          <div class="preview-strip" id="vPricePhotosPreview"></div>
+        </div>
+
         <div class="form-actions">
           <button type="button" class="btn-outline" id="cancelVendorFormBtn">Отмена</button>
-          <button type="submit" class="btn-primary">Сохранить</button>
+          <button type="submit" class="btn-primary">Сохранить карточку</button>
         </div>
       </form>
 
@@ -769,12 +991,25 @@
     </section>
 
     <section class="screen" id="screenVendor">
-      <button type="button" class="back-btn" id="backToSectionBtn">← Назад к списку</button>
+      <div class="section-header" style="margin-bottom:8px;">
+        <button type="button" class="back-btn" id="backToSectionBtn" style="margin-bottom:0;">← Назад к списку</button>
+        <button type="button" class="btn-primary-soft" id="editCurrentVendorBtn" style="display:none;">Редактировать</button>
+      </div>
+
       <div class="vendor-hero">
+        <img id="vendorHeroCover" class="vendor-hero-cover" src="" alt="" style="display:none;" />
         <h1 class="vendor-name" id="vendorDetailName"></h1>
-        <div class="vendor-city">Усть-Каменогорск</div>
-        <p class="vendor-desc" id="vendorDetailDesc" style="margin-top: 10px;"></p>
-        <div id="vendorDetailLinks"></div>
+        <div class="vendor-city" id="vendorDetailSubtitle">Усть-Каменогорск</div>
+        <div class="tags-row" id="vendorDetailTags"></div>
+        <div class="meta-grid" id="vendorDetailMeta"></div>
+        <div class="links-row" id="vendorDetailLinks"></div>
+      </div>
+
+      <div id="vendorArticleBlock" style="display:none;">
+        <div class="block-header">
+          <div class="menu-label">Подробное описание</div>
+        </div>
+        <div class="article-box" id="vendorArticleText"></div>
       </div>
 
       <div class="block-header">
@@ -784,10 +1019,11 @@
           <input type="file" id="pricePhotoInput" accept="image/*" multiple style="display:none;" />
         </label>
       </div>
+      <div id="vendorPriceTextBox" class="article-box" style="display:none;"></div>
       <div id="pricePhotosWrap"></div>
 
       <div class="block-header">
-        <div class="menu-label">Меню композиций</div>
+        <div class="menu-label">Меню и позиции</div>
         <button type="button" class="btn-primary" id="openMenuFormBtn" style="display:none;">+ Позиция</button>
       </div>
 
@@ -830,9 +1066,11 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
     import {
       getFirestore,
+      collection,
       doc,
-      getDoc,
-      setDoc
+      getDocs,
+      setDoc,
+      deleteDoc
     } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
     import {
       getAuth,
@@ -843,8 +1081,9 @@
 
     (function () {
       const TOTAL_SEC = 7;
-      const STORAGE_KEY = "sat_catalog_v2";
+      const STORAGE_KEY = "sat_vendors_v3";
       const TAPS_REQUIRED = 5;
+      const ADMIN_EMAIL = "admin@sat.kz";
 
       const firebaseConfig = {
         apiKey: "AIzaSyB_KXVPlIALcE71u85qPbAqQEteUXa1jAc",
@@ -859,46 +1098,15 @@
       const fbApp = initializeApp(firebaseConfig);
       const db = getFirestore(fbApp);
       const auth = getAuth(fbApp);
-      const ADMIN_EMAIL = "admin@sat.kz";
-      const catalogDocRef = doc(db, "sat_catalog", "main");
+      const vendorsColRef = collection(db, "sat_vendors");
 
-      const defaultData = [
-        {
-          id: "strawberry",
-          title: "Клубника и боксы",
-          sub: "Клубника в шоколаде, сладкие букеты и боксы",
-          vendors: []
-        },
-        {
-          id: "bakery",
-          title: "Выпечка и десерты",
-          sub: "Домашняя и цеховая выпечка, пироги, сдоба, торты",
-          vendors: []
-        },
-        {
-          id: "cafes",
-          title: "Кафе и обеды",
-          sub: "Заведения с горячими блюдами, кофе и полноценной едой",
-          vendors: []
-        },
-        {
-          id: "fastfood",
-          title: "Донеры и фастфуд",
-          sub: "Донерные, бургеры, роллы и быстрая еда с собой",
-          vendors: []
-        },
-        {
-          id: "flowers-gifts",
-          title: "Цветы и подарки",
-          sub: "Букеты, композиции и подарочные наборы",
-          vendors: []
-        },
-        {
-          id: "other",
-          title: "Другое",
-          sub: "Всё остальное локальное в Усть-Каменогорске",
-          vendors: []
-        }
+      const sectionsMeta = [
+        { id: "strawberry", title: "Клубника и боксы", sub: "Клубника в шоколаде, сладкие букеты и боксы" },
+        { id: "bakery", title: "Выпечка и десерты", sub: "Домашняя и цеховая выпечка, пироги, сдоба, торты" },
+        { id: "cafes", title: "Кафе и обеды", sub: "Заведения с горячими блюдами, кофе и полноценной едой" },
+        { id: "fastfood", title: "Донеры и фастфуд", sub: "Донерные, бургеры, роллы и быстрая еда с собой" },
+        { id: "flowers-gifts", title: "Цветы и подарки", sub: "Букеты, композиции и подарочные наборы" },
+        { id: "other", title: "Другое", sub: "Всё остальное локальное в Усть-Каменогорске" }
       ];
 
       function normalizeUrl(raw) {
@@ -907,6 +1115,14 @@
         if (s.startsWith("@")) return "https://instagram.com/" + s.slice(1);
         if (!/^https?:\/\//i.test(s)) return "https://" + s;
         return s;
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
       function readFileAsDataUrl(file) {
@@ -936,27 +1152,30 @@
         });
       }
 
-      function loadLocalData() {
+      function loadLocalVendors() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            if (Array.isArray(parsed)) return parsed;
           }
         } catch (e) {}
-        return JSON.parse(JSON.stringify(defaultData));
+        return [];
       }
 
-      function saveLocalData(arr) {
+      function saveLocalVendors(list) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
         } catch (e) {}
       }
 
-      let data = loadLocalData();
+      let vendors = loadLocalVendors();
       let isAdmin = false;
       let logoTapCount = 0;
       let logoTapTimer = null;
+      let editingVendorId = null;
+      let pendingCover = "";
+      let pendingPricePhotos = [];
       let pendingMenuPhotos = [];
 
       const splash = document.getElementById("splash");
@@ -969,7 +1188,7 @@
       const adminBanner = document.getElementById("adminBanner");
       const syncStatus = document.getElementById("syncStatus");
       const exportDataBtn = document.getElementById("exportDataBtn");
-      const resetDataBtn = document.getElementById("resetDataBtn");
+      const refreshBtn = document.getElementById("refreshBtn");
       const app = document.getElementById("app");
 
       const screenHome = document.getElementById("screenHome");
@@ -980,12 +1199,28 @@
       const sectionTitle = document.getElementById("sectionTitle");
       const openVendorFormBtn = document.getElementById("openVendorFormBtn");
       const vendorForm = document.getElementById("vendorForm");
+      const vendorFormTitle = document.getElementById("vendorFormTitle");
       const cancelVendorFormBtn = document.getElementById("cancelVendorFormBtn");
       const vendorsList = document.getElementById("vendorsList");
 
+      const vCoverInput = document.getElementById("vCoverInput");
+      const vCoverPreview = document.getElementById("vCoverPreview");
+      const vFullDesc = document.getElementById("vFullDesc");
+      const vWordCounter = document.getElementById("vWordCounter");
+      const vPricePhotosInput = document.getElementById("vPricePhotosInput");
+      const vPricePhotosPreview = document.getElementById("vPricePhotosPreview");
+
+      const editCurrentVendorBtn = document.getElementById("editCurrentVendorBtn");
+      const vendorHeroCover = document.getElementById("vendorHeroCover");
       const vendorDetailName = document.getElementById("vendorDetailName");
-      const vendorDetailDesc = document.getElementById("vendorDetailDesc");
+      const vendorDetailSubtitle = document.getElementById("vendorDetailSubtitle");
+      const vendorDetailTags = document.getElementById("vendorDetailTags");
+      const vendorDetailMeta = document.getElementById("vendorDetailMeta");
       const vendorDetailLinks = document.getElementById("vendorDetailLinks");
+      const vendorArticleBlock = document.getElementById("vendorArticleBlock");
+      const vendorArticleText = document.getElementById("vendorArticleText");
+      const vendorPriceTextBox = document.getElementById("vendorPriceTextBox");
+
       const addPricePhotoBtn = document.getElementById("addPricePhotoBtn");
       const pricePhotoInput = document.getElementById("pricePhotoInput");
       const pricePhotosWrap = document.getElementById("pricePhotosWrap");
@@ -1008,59 +1243,171 @@
       let remaining = TOTAL_SEC;
       let intervalId = null;
       let hideTimeoutId = null;
-      let currentSection = null;
-      let currentVendor = null;
+      let currentSectionId = null;
+      let currentVendorId = null;
       let cart = {};
       let deferredPrompt = null;
+
+      function getCurrentSectionMeta() {
+        return sectionsMeta.find((s) => s.id === currentSectionId) || null;
+      }
+
+      function getCurrentVendor() {
+        return vendors.find((v) => v.id === currentVendorId) || null;
+      }
 
       function setSyncLabel(text) {
         if (syncStatus) syncStatus.textContent = text;
       }
 
-      async function saveData() {
-        saveLocalData(data);
+      async function saveVendorDoc(vendorObj) {
+        const idx = vendors.findIndex((v) => v.id === vendorObj.id);
+        if (idx >= 0) vendors[idx] = vendorObj;
+        else vendors.push(vendorObj);
+        saveLocalVendors(vendors);
+
         if (!auth.currentUser) {
-          setSyncLabel("Сохранено локально (войди через Google)");
+          setSyncLabel("Сохранено локально (нужен вход)");
           return;
         }
-        setSyncLabel("Сохранение в Firestore...");
+        setSyncLabel("Сохранение карточки в Firestore...");
         try {
-          await setDoc(catalogDocRef, { sections: data, updatedAt: Date.now() });
-          setSyncLabel("Сохранено в Firestore");
+          await setDoc(doc(db, "sat_vendors", vendorObj.id), {
+            ...vendorObj,
+            updatedAt: Date.now()
+          });
+          setSyncLabel("Сохранено в Firestore (sat_vendors)");
         } catch (err) {
           console.error(err);
-          setSyncLabel("Ошибка записи (проверь Rules и UID)");
-          alert("Не удалось сохранить в Firestore: проверь Rules по твоему UID и вход через Google.");
+          const msg = err && err.code ? err.code : String(err);
+          setSyncLabel("Ошибка записи: " + msg);
+          alert("Не удалось сохранить карточку в Firestore (" + msg + ").\nПроверь Rules для sat_vendors и размер фото/текста (лимит 1 МБ на документ).");
+        }
+      }
+
+      async function deleteVendorDoc(vendorId) {
+        vendors = vendors.filter((v) => v.id !== vendorId);
+        saveLocalVendors(vendors);
+        if (!auth.currentUser) return;
+        setSyncLabel("Удаление из Firestore...");
+        try {
+          await deleteDoc(doc(db, "sat_vendors", vendorId));
+          setSyncLabel("Удалено из Firestore");
+        } catch (err) {
+          console.error(err);
+          alert("Не удалось удалить из Firestore. Проверь Rules для sat_vendors.");
         }
       }
 
       async function syncFromFirestore() {
         try {
-          const snap = await getDoc(catalogDocRef);
-          if (snap.exists() && Array.isArray(snap.data().sections)) {
-            data = snap.data().sections;
-            saveLocalData(data);
-            setSyncLabel(auth.currentUser ? `Вошёл: ${auth.currentUser.email}` : "Только чтение · Firestore");
-            renderHome();
-            if (currentSection) {
-              currentSection = data.find((s) => s.id === currentSection.id) || null;
-              if (currentSection && screenSection.classList.contains("is-active")) renderVendors();
-            }
-            if (currentVendor && currentSection) {
-              currentVendor = (currentSection.vendors || []).find((v) => v.id === currentVendor.id) || null;
-              if (currentVendor && screenVendor.classList.contains("is-active")) {
-                renderPricePhotos();
-                renderMenu();
-              }
-            }
-          } else if (auth.currentUser) {
-            await setDoc(catalogDocRef, { sections: data, updatedAt: Date.now() });
-            setSyncLabel("Коллекция создана в Firestore");
-          }
+          const snap = await getDocs(vendorsColRef);
+          const list = [];
+          snap.forEach((d) => {
+            const val = d.data() || {};
+            list.push({ ...val, id: val.id || d.id });
+          });
+          vendors = list;
+          saveLocalVendors(vendors);
+          setSyncLabel(auth.currentUser ? `Вошёл: ${auth.currentUser.email}` : "Только чтение · Firestore");
+          renderHome();
+          if (screenSection.classList.contains("is-active")) renderVendors();
+          if (screenVendor.classList.contains("is-active")) renderVendorDetail();
         } catch (err) {
           console.error(err);
           setSyncLabel("Локальный кэш");
         }
+      }
+
+      function updateWordCounter() {
+        const text = (vFullDesc.value || "").trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const chars = vFullDesc.value.length;
+        vWordCounter.textContent = `${words} слов · ${chars} символов`;
+      }
+      vFullDesc.addEventListener("input", updateWordCounter);
+
+      // Tabs logic inside Vendor Form
+      document.getElementById("vendorTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        const tabId = btn.dataset.tab;
+        document.querySelectorAll("#vendorTabs .tab-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        document.querySelectorAll("#vendorForm .tab-pane").forEach((p) => p.classList.toggle("is-active", p.id === tabId));
+      });
+
+      function renderCoverPreview() {
+        vCoverPreview.innerHTML = pendingCover
+          ? `<div class="preview-item"><img src="${pendingCover}" alt="" /><button type="button" class="preview-del" id="rmCoverBtn">×</button></div>`
+          : "";
+        const rm = document.getElementById("rmCoverBtn");
+        if (rm) rm.onclick = () => { pendingCover = ""; renderCoverPreview(); };
+      }
+
+      function renderPricePhotosPreview() {
+        vPricePhotosPreview.innerHTML = pendingPricePhotos.map((p, i) =>
+          `<div class="preview-item"><img src="${p.src}" alt="" /><button type="button" class="preview-del" data-rm-pp="${i}">×</button></div>`
+        ).join("");
+      }
+
+      vPricePhotosPreview.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-rm-pp]");
+        if (!btn) return;
+        pendingPricePhotos.splice(Number(btn.dataset.rmPp), 1);
+        renderPricePhotosPreview();
+      });
+
+      vCoverInput.addEventListener("change", async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const src = await readFileAsDataUrl(file);
+        if (src) {
+          pendingCover = src;
+          renderCoverPreview();
+        }
+        vCoverInput.value = "";
+      });
+
+      vPricePhotosInput.addEventListener("change", async (e) => {
+        const files = Array.from(e.target.files || []);
+        for (const file of files) {
+          const src = await readFileAsDataUrl(file);
+          if (src) pendingPricePhotos.push({ src });
+        }
+        renderPricePhotosPreview();
+        vPricePhotosInput.value = "";
+      });
+
+      function openVendorForm(vendorToEdit = null) {
+        editingVendorId = vendorToEdit ? vendorToEdit.id : null;
+        vendorFormTitle.textContent = vendorToEdit ? `Редактирование: ${vendorToEdit.name}` : "Новое заведение";
+        document.getElementById("vName").value = vendorToEdit ? (vendorToEdit.name || "") : "";
+        document.getElementById("vShortDesc").value = vendorToEdit ? (vendorToEdit.shortDesc || "") : "";
+        document.getElementById("vMinPrice").value = vendorToEdit ? (vendorToEdit.minPrice || "") : "";
+        document.getElementById("vPhone").value = vendorToEdit ? (vendorToEdit.phone || "") : "";
+        document.getElementById("vCallPhone").value = vendorToEdit ? (vendorToEdit.callPhone || "") : "";
+        document.getElementById("vInsta").value = vendorToEdit ? (vendorToEdit.insta || "") : "";
+        document.getElementById("vAddress").value = vendorToEdit ? (vendorToEdit.address || "") : "";
+        document.getElementById("vMapUrl").value = vendorToEdit ? (vendorToEdit.mapUrl || "") : "";
+        document.getElementById("vHours").value = vendorToEdit ? (vendorToEdit.hours || "") : "";
+        document.getElementById("vDelivery").value = vendorToEdit ? (vendorToEdit.delivery || "") : "";
+        document.getElementById("vPayment").value = vendorToEdit ? (vendorToEdit.payment || "") : "";
+        document.getElementById("vTags").value = vendorToEdit ? ((vendorToEdit.tags || []).join(", ")) : "";
+        document.getElementById("vFullDesc").value = vendorToEdit ? (vendorToEdit.fullDesc || "") : "";
+        document.getElementById("vPriceText").value = vendorToEdit ? (vendorToEdit.priceText || "") : "";
+        pendingCover = vendorToEdit ? (vendorToEdit.cover || "") : "";
+        pendingPricePhotos = vendorToEdit ? (vendorToEdit.pricePhotos || []).slice() : [];
+        renderCoverPreview();
+        renderPricePhotosPreview();
+        updateWordCounter();
+
+        // Reset to first tab
+        document.querySelectorAll("#vendorTabs .tab-btn").forEach((b, i) => b.classList.toggle("is-active", i === 0));
+        document.querySelectorAll("#vendorForm .tab-pane").forEach((p, i) => p.classList.toggle("is-active", i === 0));
+
+        vendorForm.classList.add("is-visible");
+        showScreen(screenSection);
+        vendorForm.scrollIntoView({ behavior: "smooth", block: "start" });
       }
 
       function formatPrice(num) {
@@ -1103,6 +1450,7 @@
         adminExitBtn.classList.toggle("is-visible", isAdmin);
         adminBanner.classList.toggle("is-visible", isAdmin);
         openVendorFormBtn.style.display = isAdmin ? "inline-flex" : "none";
+        editCurrentVendorBtn.style.display = isAdmin ? "inline-flex" : "none";
         addPricePhotoBtn.style.display = isAdmin ? "inline-flex" : "none";
         openMenuFormBtn.style.display = isAdmin ? "inline-flex" : "none";
         if (!isAdmin) {
@@ -1110,11 +1458,8 @@
           menuForm.classList.remove("is-visible");
         }
         renderHome();
-        if (currentSection && screenSection.classList.contains("is-active")) renderVendors();
-        if (currentVendor && screenVendor.classList.contains("is-active")) {
-          renderPricePhotos();
-          renderMenu();
-        }
+        if (screenSection.classList.contains("is-active")) renderVendors();
+        if (screenVendor.classList.contains("is-active")) renderVendorDetail();
       }
 
       async function promptAdminLogin() {
@@ -1150,16 +1495,14 @@
         }
         if (logoTapCount <= 1) {
           cart = {};
-          currentVendor = null;
+          currentVendorId = null;
           renderHome();
           showScreen(screenHome);
         }
       });
 
       adminExitBtn.addEventListener("click", async () => {
-        try {
-          await signOut(auth);
-        } catch (e) {}
+        try { await signOut(auth); } catch (e) {}
         isAdmin = false;
         updateAdminUI();
       });
@@ -1171,79 +1514,137 @@
       }
 
       function renderHome() {
-        sectionsGrid.innerHTML = data.map((sec) => {
-          const count = (sec.vendors || []).length;
+        sectionsGrid.innerHTML = sectionsMeta.map((sec) => {
+          const count = vendors.filter((v) => v.sectionId === sec.id).length;
           const countHtml = (isAdmin || count > 0)
             ? `<span class="section-card-count">${count === 0 ? "Пусто" : count + " карточ."}</span>`
             : "";
           return `<button type="button" class="section-card" data-section="${sec.id}">
             <span class="section-card-title">${sec.title}</span>
-            <span class="section-card-sub">${sec.sub || ""}</span>
+            <span class="section-card-sub">${sec.sub}</span>
             ${countHtml}
           </button>`;
         }).join("");
       }
 
       function renderVendors() {
-        if (!currentSection) return;
-        const vendors = currentSection.vendors || [];
-        if (vendors.length === 0) {
+        if (!currentSectionId) return;
+        const list = vendors.filter((v) => v.sectionId === currentSectionId);
+        if (list.length === 0) {
           vendorsList.innerHTML = '<div class="empty-state">В этом разделе пока нет карточек.</div>';
           return;
         }
-        vendorsList.innerHTML = vendors.map((v) =>
-          `<article class="vendor-card">
-            <div>
-              <h2 class="vendor-name">${v.name}</h2>
-              <div class="vendor-city">Усть-Каменогорск</div>
-              <p class="vendor-desc" style="margin-top:8px;">${v.shortDesc || ""}</p>
-              ${v.insta ? `<a class="ig-link" href="${normalizeUrl(v.insta)}" target="_blank" rel="noopener">Instagram ↗</a>` : ""}
+        vendorsList.innerHTML = list.map((v) => {
+          const coverHtml = v.cover ? `<img class="vendor-cover-thumb" src="${v.cover}" alt="" />` : "";
+          const tagsHtml = (v.tags && v.tags.length > 0)
+            ? `<div class="tags-row">` + v.tags.map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("") + `</div>`
+            : "";
+          return `<article class="vendor-card">
+            <div class="vendor-card-top">
+              ${coverHtml}
+              <div style="min-width:0; flex:1;">
+                <h2 class="vendor-name">${escapeHtml(v.name)}</h2>
+                <div class="vendor-city">${escapeHtml(v.address || "Усть-Каменогорск")}</div>
+                ${v.shortDesc ? `<p class="vendor-desc" style="margin-top:6px;">${escapeHtml(v.shortDesc)}</p>` : ""}
+                ${tagsHtml}
+              </div>
             </div>
             <div class="vendor-footer">
-              <span class="vendor-price">${v.minPrice || ""}</span>
+              <span class="vendor-price">${escapeHtml(v.minPrice || "")}</span>
               <div class="btn-row">
+                ${isAdmin ? `<button type="button" class="btn-outline" data-edit-vendor="${v.id}">Изменить</button>` : ""}
                 ${isAdmin ? `<button type="button" class="btn-danger-soft" data-del-vendor="${v.id}">Удалить</button>` : ""}
                 <button type="button" class="btn-primary-soft" data-vendor="${v.id}">Открыть</button>
               </div>
             </div>
-          </article>`
-        ).join("");
+          </article>`;
+        }).join("");
       }
 
       function openSection(sectionId) {
-        currentSection = data.find((s) => s.id === sectionId);
-        if (!currentSection) return;
-        currentVendor = null;
+        const meta = sectionsMeta.find((s) => s.id === sectionId);
+        if (!meta) return;
+        currentSectionId = sectionId;
+        currentVendorId = null;
         cart = {};
         vendorForm.classList.remove("is-visible");
-        sectionTitle.textContent = currentSection.title;
+        sectionTitle.textContent = meta.title;
         renderVendors();
         showScreen(screenSection);
       }
 
       function openVendor(vendorId) {
-        if (!currentSection) return;
-        currentVendor = (currentSection.vendors || []).find((v) => v.id === vendorId);
-        if (!currentVendor) return;
+        const v = vendors.find((x) => x.id === vendorId);
+        if (!v) return;
+        currentVendorId = vendorId;
+        currentSectionId = v.sectionId;
         cart = {};
         pendingMenuPhotos = [];
         mPhotosPreview.innerHTML = "";
         menuForm.classList.remove("is-visible");
-        vendorDetailName.textContent = currentVendor.name;
-        vendorDetailDesc.textContent = currentVendor.fullDesc || currentVendor.shortDesc || "";
-        vendorDetailLinks.innerHTML = currentVendor.insta
-          ? `<a class="ig-link" href="${normalizeUrl(currentVendor.insta)}" target="_blank" rel="noopener">Перейти в Instagram ↗</a>`
-          : "";
-        renderPricePhotos();
-        renderMenu();
+        renderVendorDetail();
         showScreen(screenVendor);
       }
 
+      function renderVendorDetail() {
+        const v = getCurrentVendor();
+        if (!v) return;
+        if (v.cover) {
+          vendorHeroCover.src = v.cover;
+          vendorHeroCover.style.display = "block";
+          vendorHeroCover.onclick = () => {
+            lightboxImg.src = v.cover;
+            lightbox.classList.add("is-open");
+          };
+        } else {
+          vendorHeroCover.style.display = "none";
+        }
+        vendorDetailName.textContent = v.name || "";
+        vendorDetailSubtitle.textContent = v.shortDesc || "Усть-Каменогорск";
+        vendorDetailTags.innerHTML = (v.tags || []).map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("");
+
+        const metaRows = [];
+        if (v.address) metaRows.push(`<div class="meta-row"><strong>Адрес:</strong>${escapeHtml(v.address)}</div>`);
+        if (v.hours) metaRows.push(`<div class="meta-row"><strong>График:</strong>${escapeHtml(v.hours)}</div>`);
+        if (v.delivery) metaRows.push(`<div class="meta-row"><strong>Доставка:</strong>${escapeHtml(v.delivery)}</div>`);
+        if (v.payment) metaRows.push(`<div class="meta-row"><strong>Оплата:</strong>${escapeHtml(v.payment)}</div>`);
+        if (v.callPhone) metaRows.push(`<div class="meta-row"><strong>Телефон:</strong>${escapeHtml(v.callPhone)}</div>`);
+        vendorDetailMeta.innerHTML = metaRows.join("");
+        vendorDetailMeta.style.display = metaRows.length ? "flex" : "none";
+
+        const links = [];
+        if (v.insta) links.push(`<a class="ig-link" href="${normalizeUrl(v.insta)}" target="_blank" rel="noopener">Instagram ↗</a>`);
+        if (v.mapUrl) links.push(`<a class="ig-link" href="${normalizeUrl(v.mapUrl)}" target="_blank" rel="noopener">2ГИС / Карта ↗</a>`);
+        if (v.phone) links.push(`<a class="ig-link" href="https://wa.me/${v.phone}" target="_blank" rel="noopener">WhatsApp ↗</a>`);
+        if (v.callPhone) links.push(`<a class="ig-link" href="tel:${v.callPhone.replace(/[^+\d]/g, "")}">Позвонить</a>`);
+        vendorDetailLinks.innerHTML = links.join("");
+
+        if (v.fullDesc && v.fullDesc.trim()) {
+          vendorArticleText.textContent = v.fullDesc;
+          vendorArticleBlock.style.display = "block";
+        } else {
+          vendorArticleBlock.style.display = "none";
+        }
+
+        if (v.priceText && v.priceText.trim()) {
+          vendorPriceTextBox.textContent = v.priceText;
+          vendorPriceTextBox.style.display = "block";
+        } else {
+          vendorPriceTextBox.style.display = "none";
+        }
+
+        renderPricePhotos();
+        renderMenu();
+      }
+
       function renderPricePhotos() {
-        if (!currentVendor) return;
-        const photos = currentVendor.pricePhotos || [];
+        const v = getCurrentVendor();
+        if (!v) return;
+        const photos = v.pricePhotos || [];
         if (photos.length === 0) {
-          pricePhotosWrap.innerHTML = '<div class="empty-state">Фото прайс-листов пока не добавлены.</div>';
+          pricePhotosWrap.innerHTML = (v.priceText && v.priceText.trim())
+            ? ""
+            : '<div class="empty-state">Фото прайс-листов пока не добавлены.</div>';
           return;
         }
         pricePhotosWrap.innerHTML = `<div class="photo-grid">` + photos.map((p, idx) =>
@@ -1255,10 +1656,11 @@
       }
 
       function renderMenu() {
-        if (!currentVendor) return;
-        const items = currentVendor.menu || [];
+        const v = getCurrentVendor();
+        if (!v) return;
+        const items = v.menu || [];
         if (items.length === 0) {
-          menuList.innerHTML = '<div class="empty-state">Композиции ещё не добавлены.</div>';
+          menuList.innerHTML = '<div class="empty-state">Позиции меню ещё не добавлены.</div>';
           updateOrderBar();
           return;
         }
@@ -1266,7 +1668,7 @@
           const qty = cart[item.id] || 0;
           const photos = item.photos || [];
           const mainThumb = photos.length > 0
-            ? `<img class="menu-item-thumb" src="${photos[0]}" alt="${item.title}" data-zoom="${photos[0]}" />`
+            ? `<img class="menu-item-thumb" src="${photos[0]}" alt="${escapeHtml(item.title)}" data-zoom="${photos[0]}" />`
             : "";
           const extraThumbs = photos.length > 1
             ? `<div class="menu-item-photos">` + photos.slice(1).map((src) =>
@@ -1287,8 +1689,8 @@
             <div class="menu-item-left">
               ${mainThumb}
               <div class="menu-item-info">
-                <div class="menu-item-title">${item.title}</div>
-                ${item.desc ? `<div class="menu-item-desc">${item.desc}</div>` : ""}
+                <div class="menu-item-title">${escapeHtml(item.title)}</div>
+                ${item.desc ? `<div class="menu-item-desc">${escapeHtml(item.desc)}</div>` : ""}
                 <div class="menu-item-price">${formatPrice(item.price)}</div>
                 ${extraThumbs}
                 ${instaHtml}
@@ -1304,13 +1706,14 @@
       }
 
       function updateOrderBar() {
-        if (!currentVendor || !screenVendor.classList.contains("is-active")) {
+        const v = getCurrentVendor();
+        if (!v || !screenVendor.classList.contains("is-active")) {
           orderBar.classList.remove("is-visible");
           return;
         }
         let totalQty = 0;
         let totalSum = 0;
-        (currentVendor.menu || []).forEach((item) => {
+        (v.menu || []).forEach((item) => {
           const qty = cart[item.id] || 0;
           if (qty > 0) {
             totalQty += qty;
@@ -1327,7 +1730,7 @@
       }
 
       exportDataBtn.addEventListener("click", async () => {
-        const json = JSON.stringify(data, null, 2);
+        const json = JSON.stringify(vendors, null, 2);
         try {
           await navigator.clipboard.writeText(json);
           exportDataBtn.textContent = "Скопировано!";
@@ -1337,72 +1740,85 @@
         }
       });
 
-      resetDataBtn.addEventListener("click", async () => {
-        if (!confirm("Сбросить все добавленные карточки и фото в базе?")) return;
-        localStorage.removeItem(STORAGE_KEY);
-        data = JSON.parse(JSON.stringify(defaultData));
-        currentSection = null;
-        currentVendor = null;
-        cart = {};
-        await saveData();
-        renderHome();
-        showScreen(screenHome);
+      refreshBtn.addEventListener("click", () => {
+        setSyncLabel("Обновление...");
+        syncFromFirestore();
       });
 
-      openVendorFormBtn.addEventListener("click", () => vendorForm.classList.toggle("is-visible"));
+      openVendorFormBtn.addEventListener("click", () => openVendorForm(null));
+      editCurrentVendorBtn.addEventListener("click", () => {
+        const v = getCurrentVendor();
+        if (v) openVendorForm(v);
+      });
+
       cancelVendorFormBtn.addEventListener("click", () => {
         vendorForm.reset();
+        editingVendorId = null;
         vendorForm.classList.remove("is-visible");
       });
 
       vendorForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (!currentSection) return;
+        if (!currentSectionId) return;
         const name = document.getElementById("vName").value.trim();
         if (!name) return;
-        const minPrice = document.getElementById("vMinPrice").value.trim();
-        const phone = document.getElementById("vPhone").value.replace(/\D/g, "");
-        const insta = document.getElementById("vInsta").value.trim();
-        const desc = document.getElementById("vDesc").value.trim();
-        currentSection.vendors.push({
-          id: "v_" + Date.now(),
+
+        const existing = editingVendorId ? vendors.find((v) => v.id === editingVendorId) : null;
+        const tagsRaw = document.getElementById("vTags").value;
+        const tags = tagsRaw.split(",").map((s) => s.trim()).filter(Boolean);
+
+        const vendorObj = {
+          id: existing ? existing.id : ("v_" + Date.now()),
+          sectionId: existing ? existing.sectionId : currentSectionId,
           name,
-          minPrice,
-          phone,
-          insta,
-          shortDesc: desc,
-          fullDesc: desc,
-          pricePhotos: [],
-          menu: []
-        });
+          shortDesc: document.getElementById("vShortDesc").value.trim(),
+          minPrice: document.getElementById("vMinPrice").value.trim(),
+          phone: document.getElementById("vPhone").value.replace(/\D/g, ""),
+          callPhone: document.getElementById("vCallPhone").value.trim(),
+          insta: document.getElementById("vInsta").value.trim(),
+          address: document.getElementById("vAddress").value.trim(),
+          mapUrl: document.getElementById("vMapUrl").value.trim(),
+          hours: document.getElementById("vHours").value.trim(),
+          delivery: document.getElementById("vDelivery").value.trim(),
+          payment: document.getElementById("vPayment").value.trim(),
+          tags,
+          fullDesc: document.getElementById("vFullDesc").value,
+          priceText: document.getElementById("vPriceText").value,
+          cover: pendingCover,
+          pricePhotos: pendingPricePhotos.slice(),
+          menu: existing ? (existing.menu || []) : []
+        };
+
+        await saveVendorDoc(vendorObj);
         vendorForm.reset();
         vendorForm.classList.remove("is-visible");
-        renderVendors();
+        editingVendorId = null;
         renderHome();
-        await saveData();
+        renderVendors();
       });
 
       pricePhotoInput.addEventListener("change", async (e) => {
-        if (!currentVendor) return;
+        const v = getCurrentVendor();
+        if (!v) return;
         const files = Array.from(e.target.files || []);
         if (files.length === 0) return;
-        currentVendor.pricePhotos = currentVendor.pricePhotos || [];
+        v.pricePhotos = v.pricePhotos || [];
         for (const file of files) {
           const src = await readFileAsDataUrl(file);
-          if (src) currentVendor.pricePhotos.push({ src });
+          if (src) v.pricePhotos.push({ src });
         }
         pricePhotoInput.value = "";
         renderPricePhotos();
-        await saveData();
+        await saveVendorDoc(v);
       });
 
       pricePhotosWrap.addEventListener("click", async (e) => {
+        const v = getCurrentVendor();
         const delBtn = e.target.closest("[data-del-price]");
-        if (delBtn && currentVendor) {
-          const idx = Number(delBtn.dataset.delPrice);
-          currentVendor.pricePhotos.splice(idx, 1);
+        if (delBtn && v) {
+          v.pricePhotos.splice(Number(delBtn.dataset.delPrice), 1);
           renderPricePhotos();
-          await saveData();
+          await saveVendorDoc(v);
           return;
         }
         const img = e.target.closest("[data-zoom]");
@@ -1426,20 +1842,23 @@
           const src = await readFileAsDataUrl(file);
           if (src) pendingMenuPhotos.push(src);
         }
-        mPhotosPreview.innerHTML = pendingMenuPhotos.map((src) => `<img src="${src}" alt="" />`).join("");
+        mPhotosPreview.innerHTML = pendingMenuPhotos.map((src) =>
+          `<div class="preview-item"><img src="${src}" alt="" /></div>`
+        ).join("");
         mPhotosInput.value = "";
       });
 
       menuForm.addEventListener("submit", async (e) => {
         e.preventDefault();
-        if (!currentVendor) return;
+        const v = getCurrentVendor();
+        if (!v) return;
         const title = document.getElementById("mTitle").value.trim();
         const price = Number(document.getElementById("mPrice").value);
         if (!title || isNaN(price)) return;
         const desc = document.getElementById("mDesc").value.trim();
         const insta = document.getElementById("mInsta").value.trim();
-        currentVendor.menu = currentVendor.menu || [];
-        currentVendor.menu.push({
+        v.menu = v.menu || [];
+        v.menu.push({
           id: "m_" + Date.now(),
           title,
           price,
@@ -1452,20 +1871,21 @@
         mPhotosPreview.innerHTML = "";
         menuForm.classList.remove("is-visible");
         renderMenu();
-        await saveData();
+        await saveVendorDoc(v);
       });
 
       lightbox.addEventListener("click", () => lightbox.classList.remove("is-open"));
 
       whatsappBtn.addEventListener("click", () => {
-        if (!currentVendor) return;
-        if (!currentVendor.phone) {
+        const v = getCurrentVendor();
+        if (!v) return;
+        if (!v.phone) {
           alert("Для этого заведения не указан номер WhatsApp.");
           return;
         }
-        const lines = [`Здравствуйте! Заказ через SÄT (${currentVendor.name}):`, ""];
+        const lines = [`Здравствуйте! Заказ через SÄT (${v.name}):`, ""];
         let totalSum = 0;
-        (currentVendor.menu || []).forEach((item) => {
+        (v.menu || []).forEach((item) => {
           const qty = cart[item.id] || 0;
           if (qty > 0) {
             const sum = qty * Number(item.price || 0);
@@ -1474,7 +1894,7 @@
           }
         });
         lines.push("", `Итого: ${formatPrice(totalSum)}`);
-        window.open(`https://wa.me/${currentVendor.phone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+        window.open(`https://wa.me/${v.phone}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
       });
 
       sectionsGrid.addEventListener("click", (e) => {
@@ -1484,12 +1904,18 @@
 
       vendorsList.addEventListener("click", async (e) => {
         if (e.target.closest(".ig-link")) return;
+        const editBtn = e.target.closest("[data-edit-vendor]");
+        if (editBtn) {
+          const v = vendors.find((x) => x.id === editBtn.dataset.editVendor);
+          if (v) openVendorForm(v);
+          return;
+        }
         const delBtn = e.target.closest("[data-del-vendor]");
-        if (delBtn && currentSection) {
-          currentSection.vendors = currentSection.vendors.filter((v) => v.id !== delBtn.dataset.delVendor);
+        if (delBtn) {
+          if (!confirm("Удалить эту карточку?")) return;
+          await deleteVendorDoc(delBtn.dataset.delVendor);
           renderVendors();
           renderHome();
-          await saveData();
           return;
         }
         const btn = e.target.closest("[data-vendor]");
@@ -1497,6 +1923,7 @@
       });
 
       menuList.addEventListener("click", async (e) => {
+        const v = getCurrentVendor();
         const img = e.target.closest("[data-zoom]");
         if (img) {
           lightboxImg.src = img.dataset.zoom;
@@ -1504,12 +1931,12 @@
           return;
         }
         const delItemBtn = e.target.closest("[data-del-item]");
-        if (delItemBtn && currentVendor) {
+        if (delItemBtn && v) {
           const id = delItemBtn.dataset.delItem;
-          currentVendor.menu = currentVendor.menu.filter((m) => m.id !== id);
+          v.menu = (v.menu || []).filter((m) => m.id !== id);
           delete cart[id];
           renderMenu();
-          await saveData();
+          await saveVendorDoc(v);
           return;
         }
         const addBtn = e.target.closest("[data-add]");
@@ -1525,8 +1952,8 @@
         }
       });
 
-      document.getElementById("backToHomeBtn").addEventListener("click", () => { cart = {}; currentVendor = null; renderHome(); showScreen(screenHome); });
-      document.getElementById("backToSectionBtn").addEventListener("click", () => { cart = {}; currentVendor = null; renderVendors(); showScreen(screenSection); });
+      document.getElementById("backToHomeBtn").addEventListener("click", () => { cart = {}; currentVendorId = null; renderHome(); showScreen(screenHome); });
+      document.getElementById("backToSectionBtn").addEventListener("click", () => { cart = {}; currentVendorId = null; renderVendors(); showScreen(screenSection); });
 
       skipBtn.addEventListener("click", enterApp);
 
