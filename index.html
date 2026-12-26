@@ -256,6 +256,13 @@
       margin-top: 4px;
     }
 
+    .admin-uid-line {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      word-break: break-all;
+    }
+
     .admin-banner-actions {
       display: flex;
       gap: 6px;
@@ -887,6 +894,7 @@
         <strong>Режим админа включён</strong>
         <span id="syncStatus" class="sync-status">Firestore: sat_vendors</span>
       </div>
+      <div id="adminUidLine" class="admin-uid-line"></div>
       <div class="admin-banner-actions">
         <button type="button" class="btn-outline" id="exportDataBtn">Скопировать JSON</button>
         <button type="button" class="btn-outline" id="refreshBtn">Обновить из базы</button>
@@ -909,7 +917,6 @@
         <button type="button" class="btn-primary" id="openVendorFormBtn" style="display:none;">+ Добавить карточку</button>
       </div>
 
-      <!-- Полноценный конструктор карточки заведения -->
       <form class="admin-form" id="vendorForm">
         <div class="admin-form-title" id="vendorFormTitle">Новое заведение</div>
 
@@ -1081,9 +1088,10 @@
 
     (function () {
       const TOTAL_SEC = 7;
-      const STORAGE_KEY = "sat_vendors_v3";
+      const STORAGE_KEY = "sat_vendors_v4";
       const TAPS_REQUIRED = 5;
       const ADMIN_EMAIL = "admin@sat.kz";
+      const ADMIN_UID = "RjLai76pT1eTs87fk19vmRlvCYC3";
 
       const firebaseConfig = {
         apiKey: "AIzaSyB_KXVPlIALcE71u85qPbAqQEteUXa1jAc",
@@ -1186,6 +1194,7 @@
       const homeLogoBtn = document.getElementById("homeLogoBtn");
       const adminExitBtn = document.getElementById("adminExitBtn");
       const adminBanner = document.getElementById("adminBanner");
+      const adminUidLine = document.getElementById("adminUidLine");
       const syncStatus = document.getElementById("syncStatus");
       const exportDataBtn = document.getElementById("exportDataBtn");
       const refreshBtn = document.getElementById("refreshBtn");
@@ -1248,16 +1257,22 @@
       let cart = {};
       let deferredPrompt = null;
 
-      function getCurrentSectionMeta() {
-        return sectionsMeta.find((s) => s.id === currentSectionId) || null;
-      }
-
       function getCurrentVendor() {
         return vendors.find((v) => v.id === currentVendorId) || null;
       }
 
       function setSyncLabel(text) {
         if (syncStatus) syncStatus.textContent = text;
+      }
+
+      function updateUidBanner() {
+        if (!adminUidLine) return;
+        if (auth.currentUser) {
+          const matchText = auth.currentUser.uid === ADMIN_UID ? " (совпадает)" : " (не совпадает с Rules!)";
+          adminUidLine.textContent = "UID входа: " + auth.currentUser.uid + matchText;
+        } else {
+          adminUidLine.textContent = "";
+        }
       }
 
       async function saveVendorDoc(vendorObj) {
@@ -1281,7 +1296,11 @@
           console.error(err);
           const msg = err && err.code ? err.code : String(err);
           setSyncLabel("Ошибка записи: " + msg);
-          alert("Не удалось сохранить карточку в Firestore (" + msg + ").\nПроверь Rules для sat_vendors и размер фото/текста (лимит 1 МБ на документ).");
+          alert(
+            "Не удалось сохранить карточку в Firestore (" + msg + ").\n" +
+            "Твой UID входа: " + auth.currentUser.uid + "\n" +
+            "Проверь, что в Firestore Rules для sat_vendors стоит именно этот UID и изменения опубликованы."
+          );
         }
       }
 
@@ -1327,7 +1346,6 @@
       }
       vFullDesc.addEventListener("input", updateWordCounter);
 
-      // Tabs logic inside Vendor Form
       document.getElementById("vendorTabs").addEventListener("click", (e) => {
         const btn = e.target.closest(".tab-btn");
         if (!btn) return;
@@ -1401,7 +1419,6 @@
         renderPricePhotosPreview();
         updateWordCounter();
 
-        // Reset to first tab
         document.querySelectorAll("#vendorTabs .tab-btn").forEach((b, i) => b.classList.toggle("is-active", i === 0));
         document.querySelectorAll("#vendorForm .tab-pane").forEach((p, i) => p.classList.toggle("is-active", i === 0));
 
@@ -1453,6 +1470,7 @@
         editCurrentVendorBtn.style.display = isAdmin ? "inline-flex" : "none";
         addPricePhotoBtn.style.display = isAdmin ? "inline-flex" : "none";
         openMenuFormBtn.style.display = isAdmin ? "inline-flex" : "none";
+        updateUidBanner();
         if (!isAdmin) {
           vendorForm.classList.remove("is-visible");
           menuForm.classList.remove("is-visible");
