@@ -328,55 +328,96 @@
     .vendor-card {
       background-color: var(--surface);
       border: 1px solid #E5DFD2;
-      border-radius: 22px;
-      padding: 18px;
+      border-radius: 26px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 6px 24px rgba(26, 34, 30, 0.045);
+      box-shadow: 0 10px 30px rgba(26, 34, 30, 0.06);
       transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      cursor: pointer;
     }
 
     .vendor-card:hover {
-      border-color: rgba(46, 125, 91, 0.45);
-      box-shadow: 0 10px 28px rgba(26, 34, 30, 0.075);
+      transform: translateY(-2px);
+      border-color: rgba(46, 125, 91, 0.5);
+      box-shadow: 0 14px 36px rgba(26, 34, 30, 0.09);
     }
 
-    .vendor-card-top {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
+    .vendor-card-banner {
+      position: relative;
+      width: 100%;
+      height: 210px;
+      background: linear-gradient(135deg, #E2F0E9 0%, #F2EDE2 100%);
+      overflow: hidden;
     }
 
-    .vendor-cover-thumb {
-      width: 84px;
-      height: 84px;
-      border-radius: 16px;
+    .vendor-card-banner img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--sand);
-      box-shadow: 0 4px 12px rgba(26, 34, 30, 0.08);
+      display: block;
     }
 
-    .vendor-cover-placeholder {
-      width: 84px;
-      height: 84px;
-      border-radius: 16px;
-      flex-shrink: 0;
-      background: linear-gradient(135deg, #E6F2EC 0%, #EFEBE1 100%);
-      border: 1px solid var(--sand);
+    .vendor-card-banner-placeholder {
+      width: 100%;
+      height: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 26px;
-      font-weight: 700;
+      gap: 6px;
       color: var(--accent);
-      letter-spacing: 0.04em;
     }
 
-    .vendor-name { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); }
-    .vendor-city { font-size: 12px; font-weight: 500; color: var(--muted); margin-top: 3px; }
-    .vendor-desc { font-size: 14px; line-height: 1.5; color: #444E49; }
+    .vendor-card-monogram {
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    .vendor-card-subbrand {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .vendor-card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .vendor-card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vendor-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 650;
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--sand);
+    }
+
+    .vendor-pill.is-accent {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: transparent;
+    }
+
+    .vendor-name { font-size: 22px; font-weight: 750; letter-spacing: -0.015em; color: var(--text); }
+    .vendor-city { font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
+    .vendor-desc { font-size: 14px; line-height: 1.55; color: #444E49; }
 
     .card-quick-meta {
       display: flex;
@@ -1635,12 +1676,25 @@
           return;
         }
         vendorsList.innerHTML = list.map((v) => {
-          const coverHtml = v.cover
-            ? `<img class="vendor-cover-thumb" src="${v.cover}" alt="${escapeHtml(v.name)}" />`
-            : `<div class="vendor-cover-placeholder" aria-hidden="true">${escapeHtml(getInitials(v.name))}</div>`;
-          const tagsHtml = (v.tags && v.tags.length > 0)
-            ? `<div class="tags-row">` + v.tags.map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("") + `</div>`
-            : "";
+          const menuCount = Array.isArray(v.menu) ? v.menu.length : 0;
+          const pricePhotosCount = Array.isArray(v.pricePhotos) ? v.pricePhotos.length : 0;
+          const hasPriceText = Boolean(v.priceText && v.priceText.trim());
+
+          const bannerHtml = v.cover
+            ? `<div class="vendor-card-banner"><img src="${v.cover}" alt="${escapeHtml(v.name)}" /></div>`
+            : `<div class="vendor-card-banner"><div class="vendor-card-banner-placeholder" aria-hidden="true"><span class="vendor-card-monogram">${escapeHtml(getInitials(v.name))}</span><span class="vendor-card-subbrand">SÄT · Усть-Каменогорск</span></div></div>`;
+
+          const pills = [];
+          if (menuCount > 0) pills.push(`<span class="vendor-pill is-accent">Меню: ${menuCount} поз.</span>`);
+          if (pricePhotosCount > 0 || hasPriceText) {
+            const pLabel = pricePhotosCount > 0 ? `Прайс: ${pricePhotosCount} фото` : "Прайс-лист";
+            pills.push(`<span class="vendor-pill is-accent">${pLabel}</span>`);
+          }
+          (v.tags || []).slice(0, 4).forEach((t) => {
+            pills.push(`<span class="vendor-pill">${escapeHtml(t)}</span>`);
+          });
+          const pillsHtml = pills.length > 0 ? `<div class="vendor-card-badges">${pills.join("")}</div>` : "";
+
           const quickParts = [];
           if (v.hours) quickParts.push(`<span class="card-quick-item">🕒 ${escapeHtml(v.hours)}</span>`);
           if (v.delivery) quickParts.push(`<span class="card-quick-item">🚚 ${escapeHtml(v.delivery)}</span>`);
@@ -1648,27 +1702,28 @@
           const quickHtml = quickParts.length > 0
             ? `<div class="card-quick-meta">${quickParts.join("")}</div>`
             : "";
+
           const priceHtml = v.minPrice
             ? `<span class="vendor-price">${escapeHtml(v.minPrice)}</span>`
-            : `<span class="vendor-city">Усть-Каменогорск</span>`;
+            : `<span class="vendor-city">Меню и прайс внутри</span>`;
 
-          return `<article class="vendor-card">
-            <div class="vendor-card-top">
-              ${coverHtml}
-              <div style="min-width:0; flex:1;">
+          return `<article class="vendor-card" data-vendor="${v.id}">
+            ${bannerHtml}
+            <div class="vendor-card-body">
+              <div>
                 <h2 class="vendor-name">${escapeHtml(v.name)}</h2>
                 <div class="vendor-city">📍 ${escapeHtml(v.address || "Усть-Каменогорск")}</div>
-                ${v.shortDesc ? `<p class="vendor-desc" style="margin-top:7px;">${escapeHtml(v.shortDesc)}</p>` : ""}
-                ${tagsHtml}
               </div>
-            </div>
-            ${quickHtml}
-            <div class="vendor-footer">
-              ${priceHtml}
-              <div class="btn-row">
-                ${isAdmin ? `<button type="button" class="btn-outline" data-edit-vendor="${v.id}">Изменить</button>` : ""}
-                ${isAdmin ? `<button type="button" class="btn-danger-soft" data-del-vendor="${v.id}">Удалить</button>` : ""}
-                <button type="button" class="btn-primary-soft" data-vendor="${v.id}">Открыть →</button>
+              ${v.shortDesc ? `<p class="vendor-desc">${escapeHtml(v.shortDesc)}</p>` : ""}
+              ${pillsHtml}
+              ${quickHtml}
+              <div class="vendor-footer">
+                ${priceHtml}
+                <div class="btn-row">
+                  ${isAdmin ? `<button type="button" class="btn-outline" data-edit-vendor="${v.id}">Изменить</button>` : ""}
+                  ${isAdmin ? `<button type="button" class="btn-danger-soft" data-del-vendor="${v.id}">Удалить</button>` : ""}
+                  <button type="button" class="btn-primary-soft" data-vendor="${v.id}">Меню и прайсы →</button>
+                </div>
               </div>
             </div>
           </article>`;
@@ -2020,20 +2075,22 @@
         if (e.target.closest(".ig-link")) return;
         const editBtn = e.target.closest("[data-edit-vendor]");
         if (editBtn) {
+          e.stopPropagation();
           const v = vendors.find((x) => x.id === editBtn.dataset.editVendor);
           if (v) openVendorForm(v);
           return;
         }
         const delBtn = e.target.closest("[data-del-vendor]");
         if (delBtn) {
+          e.stopPropagation();
           if (!confirm("Удалить эту карточку?")) return;
           await deleteVendorDoc(delBtn.dataset.delVendor);
           renderVendors();
           renderHome();
           return;
         }
-        const btn = e.target.closest("[data-vendor]");
-        if (btn) openVendor(btn.dataset.vendor);
+        const cardOrBtn = e.target.closest("[data-vendor]");
+        if (cardOrBtn) openVendor(cardOrBtn.dataset.vendor);
       });
 
       menuList.addEventListener("click", async (e) => {
