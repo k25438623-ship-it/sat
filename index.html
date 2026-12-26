@@ -214,6 +214,103 @@
     .screen { display: none; }
     .screen.is-active { display: block; }
 
+    /* Лента новостей наверху главной */
+    .news-block {
+      margin-bottom: 18px;
+    }
+
+    .news-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .news-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .news-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .news-track {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .news-track::-webkit-scrollbar { display: none; }
+
+    .news-slide {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+      background-color: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 18px;
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 6px 20px rgba(26, 34, 30, 0.04);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .news-slide:hover { border-color: var(--accent); }
+    .news-slide:active { transform: scale(0.985); }
+
+    .news-pill {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .news-pill.is-warm {
+      background-color: #FEF3C7;
+      color: #9A3412;
+    }
+
+    .news-pill.is-rose {
+      background-color: #FCE7F3;
+      color: #9D174D;
+    }
+
+    .news-slide-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .news-slide-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .news-slide-more {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
     .intro-box {
       background-color: var(--surface);
       border: 1px solid var(--sand);
@@ -304,20 +401,44 @@
       background-color: var(--surface);
       border: 1px solid var(--sand);
       border-radius: 18px;
-      padding: 20px 16px;
+      padding: 18px 16px;
       text-align: left;
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    .section-card:hover { border-color: var(--accent); }
+    .section-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(26, 34, 30, 0.05);
+    }
+
+    .section-card:active { transform: scale(0.98); }
+
+    .section-card.is-live {
+      border-color: rgba(46, 125, 91, 0.45);
+      background: linear-gradient(180deg, #F6FBF8 0%, #FFFFFF 65%);
+    }
+
+    .section-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background-color: var(--sand);
+      margin-bottom: 2px;
+    }
+
     .section-card-title { font-size: 16px; font-weight: 650; color: var(--text); }
     .section-card-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
     .section-card-count {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 650;
       color: var(--accent);
       margin-top: auto;
       padding-top: 4px;
@@ -769,7 +890,6 @@
       color: var(--muted);
     }
 
-    /* Full Vendor Editor Form with Tabs */
     .admin-form {
       background-color: var(--surface);
       border: 1px solid var(--accent);
@@ -910,6 +1030,53 @@
       border-top: 1px solid var(--sand);
     }
 
+    /* Модалка новостей / статей */
+    .news-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background-color: rgba(20, 26, 23, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .news-modal.is-open { display: flex; }
+
+    .news-modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background-color: var(--surface);
+      border: 1px solid var(--sand);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 18px 44px rgba(20, 26, 23, 0.22);
+    }
+
+    .news-modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .news-modal-title {
+      font-size: 18px;
+      font-weight: 750;
+      line-height: 1.3;
+    }
+
+    .news-modal-body {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text);
+      white-space: pre-wrap;
+    }
+
     .lightbox {
       display: none;
       position: fixed;
@@ -1018,9 +1185,17 @@
     </div>
 
     <section class="screen is-active" id="screenHome">
+      <div class="news-block" aria-label="Новости города и витрины">
+        <div class="news-head">
+          <span class="news-label">Сегодня в городе</span>
+          <span class="news-hint">Листай · нажми для чтения</span>
+        </div>
+        <div class="news-track" id="newsTrack"></div>
+      </div>
+
       <div class="intro-box">
         <p class="intro-text">
-          SÄT — своё рядом в Усть-Каменогорске. Выбирай раздел, смотри подробные карточки, прайс-листы и собирай заказ в один клик.
+          SÄT — своё рядом в Усть-Каменогорске. Выбирай раздел, смотри подробные карточки, прайс-листы и собирай заказ в один клик. Размещение для мастеров всегда бесплатное, без комиссий.
         </p>
       </div>
       <div class="sections-grid" id="sectionsGrid"></div>
@@ -1171,6 +1346,16 @@
     </section>
   </main>
 
+  <div class="news-modal" id="newsModal" role="dialog" aria-modal="true" aria-labelledby="newsModalTitle">
+    <div class="news-modal-card">
+      <div class="news-modal-head">
+        <h3 class="news-modal-title" id="newsModalTitle"></h3>
+        <button type="button" class="btn-outline" id="newsModalClose">Закрыть</button>
+      </div>
+      <div class="news-modal-body" id="newsModalBody"></div>
+    </div>
+  </div>
+
   <div class="lightbox" id="lightbox">
     <img id="lightboxImg" src="" alt="Просмотр фото" />
   </div>
@@ -1225,12 +1410,39 @@
       const vendorsColRef = collection(db, "sat_vendors");
 
       const sectionsMeta = [
-        { id: "strawberry", title: "Клубника и боксы", sub: "Клубника в шоколаде, сладкие букеты и боксы" },
-        { id: "bakery", title: "Выпечка и десерты", sub: "Домашняя и цеховая выпечка, пироги, сдоба, торты" },
-        { id: "cafes", title: "Кафе и обеды", sub: "Заведения с горячими блюдами, кофе и полноценной едой" },
-        { id: "fastfood", title: "Донеры и фастфуд", sub: "Донерные, бургеры, роллы и быстрая еда с собой" },
-        { id: "flowers-gifts", title: "Цветы и подарки", sub: "Букеты, композиции и подарочные наборы" },
-        { id: "other", title: "Другое", sub: "Всё остальное локальное в Усть-Каменогорске" }
+        { id: "strawberry", icon: "🍓", title: "Клубника и боксы", sub: "Клубника в шоколаде, сладкие букеты и боксы" },
+        { id: "bakery", icon: "🥐", title: "Выпечка и десерты", sub: "Домашняя и цеховая выпечка, пироги, сдоба, торты" },
+        { id: "cafes", icon: "☕", title: "Кафе и обеды", sub: "Заведения с горячими блюдами, кофе и полноценной едой" },
+        { id: "fastfood", icon: "🌯", title: "Донеры и фастфуд", sub: "Донерные, бургеры, роллы и быстрая еда с собой" },
+        { id: "flowers-gifts", icon: "💐", title: "Цветы и подарки", sub: "Букеты, композиции и подарочные наборы" },
+        { id: "other", icon: "✨", title: "Другое", sub: "Всё остальное локальное в Усть-Каменогорске" }
+      ];
+
+      const newsItems = [
+        {
+          id: "n1",
+          badge: "Новое",
+          badgeClass: "is-rose",
+          title: "Открыт приём карточек в Усть-Каменогорске",
+          sub: "Бесплатно навсегда, без комиссий · заявки сразу в WhatsApp",
+          body: "Каталог-витрина SÄT собирает локальных мастеров, десерты, кафе и сервисы Усть-Каменогорска.\n\n• Размещение карточки — всегда бесплатное, без комиссий с заказов.\n• Клиент выбирает позиции и отправляет готовый заказ в ваш WhatsApp.\n• Взамен просим поставить ссылку на сайт SÄT в вашем Instagram."
+        },
+        {
+          id: "n2",
+          badge: "Обзор",
+          badgeClass: "is-warm",
+          title: "ZHAMAL Event Service: праздники и декор под ключ",
+          sub: "Фотозоны, оформление выписок, гендер-пати и координация событий",
+          body: "ZHAMAL Event Service берёт организацию и оформление мероприятий в Усть-Каменогорске на себя — дни рождения, юбилеи, гендер-пати, выписки из роддома и семейные торжества.\n\n• Мини-фотозона (под ключ) — от 45 000 ₸\n• Оформление стола и президиума — от 60 000 ₸\n• Гендер-пати / Выписка из роддома — от 35 000 ₸\n• Координация в день события — от 50 000 ₸\n\nБронировать дату лучше за 7–14 дней; срочные заказы обсуждаются напрямую."
+        },
+        {
+          id: "n3",
+          badge: "Город",
+          badgeClass: "",
+          title: "Погода и дороги по ВКО",
+          sub: "Следите за сводками ДЧС ВКО и КазАвтоЖол перед поездками",
+          body: "В зимний период по Усть-Каменогорску и трассам Восточно-Казахстанской области возможны морозы, метель и ограничения движения.\n\nПеред выездом за город или утренней поездкой проверяйте актуальные оповещения ДЧС ВКО и КазАвтоЖол."
+        }
       ];
 
       function normalizeUrl(raw) {
@@ -1319,6 +1531,12 @@
       const screenHome = document.getElementById("screenHome");
       const screenSection = document.getElementById("screenSection");
       const screenVendor = document.getElementById("screenVendor");
+
+      const newsTrack = document.getElementById("newsTrack");
+      const newsModal = document.getElementById("newsModal");
+      const newsModalTitle = document.getElementById("newsModalTitle");
+      const newsModalBody = document.getElementById("newsModalBody");
+      const newsModalClose = document.getElementById("newsModalClose");
 
       const sectionsGrid = document.getElementById("sectionsGrid");
       const sectionTitle = document.getElementById("sectionTitle");
@@ -1647,13 +1865,42 @@
         updateOrderBar();
       }
 
+      function renderNews() {
+        newsTrack.innerHTML = newsItems.map((n) => `
+          <button type="button" class="news-slide" data-news-id="${n.id}">
+            <span class="news-pill ${n.badgeClass}">${escapeHtml(n.badge)}</span>
+            <div class="news-slide-title">${escapeHtml(n.title)}</div>
+            <div class="news-slide-sub">${escapeHtml(n.sub)}</div>
+            <span class="news-slide-more">Читать →</span>
+          </button>
+        `).join("");
+      }
+
+      newsTrack.addEventListener("click", (e) => {
+        const slide = e.target.closest("[data-news-id]");
+        if (!slide) return;
+        const item = newsItems.find((x) => x.id === slide.dataset.newsId);
+        if (!item) return;
+        newsModalTitle.textContent = item.title;
+        newsModalBody.textContent = item.body;
+        newsModal.classList.add("is-open");
+      });
+
+      newsModalClose.addEventListener("click", () => newsModal.classList.remove("is-open"));
+      newsModal.addEventListener("click", (e) => {
+        if (e.target === newsModal) newsModal.classList.remove("is-open");
+      });
+
       function renderHome() {
+        renderNews();
         sectionsGrid.innerHTML = sectionsMeta.map((sec) => {
           const count = vendors.filter((v) => v.sectionId === sec.id).length;
+          const liveClass = count > 0 ? " is-live" : "";
           const countHtml = (isAdmin || count > 0)
             ? `<span class="section-card-count">${count === 0 ? "Пусто" : count + " карточ."}</span>`
             : "";
-          return `<button type="button" class="section-card" data-section="${sec.id}">
+          return `<button type="button" class="section-card${liveClass}" data-section="${sec.id}">
+            <span class="section-icon" aria-hidden="true">${sec.icon}</span>
             <span class="section-card-title">${sec.title}</span>
             <span class="section-card-sub">${sec.sub}</span>
             ${countHtml}
