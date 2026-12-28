@@ -480,7 +480,6 @@
       stroke-linejoin: round;
     }
 
-    /* Индивидуальные лёгкие акценты для каждого раздела */
     .sec-strawberry .section-icon { background: #FFE4E6; color: #BE123C; }
     .sec-bakery .section-icon { background: #FEF3C7; color: #B45309; }
     .sec-cafes .section-icon { background: #E0F2FE; color: #0369A1; }
@@ -505,31 +504,39 @@
       border-radius: 999px;
     }
 
-    .vendors-list { display: flex; flex-direction: column; gap: 12px; }
+    /* Обновлённые современные карточки внутри разделов */
+    .vendors-list { display: flex; flex-direction: column; gap: 14px; }
 
     .vendor-card {
       background-color: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 24px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 6px 20px rgba(16, 23, 20, 0.05);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
       cursor: pointer;
     }
 
-    .vendor-card:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
+    .vendor-card:active {
+      transform: scale(0.988);
     }
 
     .vendor-card-banner {
       position: relative;
       width: 100%;
-      height: 196px;
-      background: linear-gradient(135deg, #E5F2EC 0%, #F1F5F3 100%);
+      height: 220px;
+      background: linear-gradient(135deg, #0F4C3A 0%, #1B6B52 100%);
       overflow: hidden;
+    }
+
+    .vendor-card-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(16, 23, 20, 0.65) 0%, rgba(16, 23, 20, 0.08) 45%, transparent 100%);
+      pointer-events: none;
     }
 
     .vendor-card-banner img {
@@ -547,7 +554,7 @@
       align-items: center;
       justify-content: center;
       gap: 4px;
-      color: var(--accent);
+      color: #FFFFFF;
     }
 
     .vendor-card-monogram {
@@ -560,13 +567,56 @@
     .vendor-card-subbrand {
       font-size: 11.5px;
       font-weight: 650;
-      color: var(--muted);
+      color: rgba(255, 255, 255, 0.85);
       letter-spacing: 0.04em;
       text-transform: uppercase;
     }
 
+    .vendor-card-overlay {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .vendor-card-title-group {
+      min-width: 0;
+    }
+
+    .vendor-card-overlay .vendor-name {
+      color: #FFFFFF;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .vendor-card-overlay .vendor-city {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-top: 3px;
+    }
+
+    .vendor-card-float-pill {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 750;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
     .vendor-card-body {
-      padding: 18px;
+      padding: 15px 16px 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -586,7 +636,7 @@
       font-size: 11px;
       font-weight: 650;
       background-color: var(--surface-muted);
-      color: var(--text);
+      color: var(--muted);
       border: 1px solid var(--border);
     }
 
@@ -598,26 +648,15 @@
 
     .vendor-name { font-size: 20px; font-weight: 750; letter-spacing: -0.015em; color: var(--text); }
     .vendor-city { font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 2px; }
-    .vendor-desc { font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 
-    .card-quick-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 12px;
-      font-size: 12px;
-      color: var(--muted);
-      background-color: var(--surface-muted);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 12px;
-    }
-
-    .card-quick-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .vendor-desc {
+      font-size: 13.5px;
+      line-height: 1.5;
       color: var(--text);
-      font-weight: 500;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
     .tags-row {
@@ -688,6 +727,21 @@
     }
 
     .btn-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .btn-open-solid {
+      padding: 10px 18px;
+      border-radius: 13px;
+      border: none;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-open-solid:hover {
+      background-color: var(--accent-hover);
+    }
 
     .btn-primary {
       padding: 10px 16px;
@@ -1521,6 +1575,17 @@
           .replace(/"/g, "&quot;");
       }
 
+      function cleanCardDesc(raw) {
+        if (!raw) return "";
+        return String(raw)
+          .replace(/Название:\s*.*?(?=\s*Город:|\s*Категория:|\s*Короткое описание:|$)/gi, "")
+          .replace(/Город:\s*.*?(?=\s*Категория:|\s*Короткое описание:|$)/gi, "")
+          .replace(/Категория:\s*.*?(?=\s*Короткое описание:|$)/gi, "")
+          .replace(/Короткое описание:\s*/gi, "")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
       function readFileAsDataUrl(file) {
         return new Promise((resolve) => {
           const reader = new FileReader();
@@ -1987,28 +2052,40 @@
           const pricePhotosCount = Array.isArray(v.pricePhotos) ? v.pricePhotos.length : 0;
           const hasPriceText = Boolean(v.priceText && v.priceText.trim());
 
-          const bannerHtml = v.cover
-            ? `<div class="vendor-card-banner"><img src="${v.cover}" alt="${escapeHtml(v.name)}" /></div>`
-            : `<div class="vendor-card-banner"><div class="vendor-card-banner-placeholder" aria-hidden="true"><span class="vendor-card-monogram">${escapeHtml(getInitials(v.name))}</span><span class="vendor-card-subbrand">SÄT · Усть-Каменогорск</span></div></div>`;
+          const floatPill = pricePhotosCount > 0
+            ? `Прайс: ${pricePhotosCount} фото`
+            : menuCount > 0
+              ? `Меню: ${menuCount} поз.`
+              : hasPriceText
+                ? "Прайс внутри"
+                : "";
+
+          const bannerContent = v.cover
+            ? `<img src="${v.cover}" alt="${escapeHtml(v.name)}" />`
+            : `<div class="vendor-card-banner-placeholder" aria-hidden="true"><span class="vendor-card-monogram">${escapeHtml(getInitials(v.name))}</span><span class="vendor-card-subbrand">SÄT · Усть-Каменогорск</span></div>`;
+
+          const bannerHtml = `
+            <div class="vendor-card-banner">
+              ${bannerContent}
+              <div class="vendor-card-overlay">
+                <div class="vendor-card-title-group">
+                  <h2 class="vendor-name">${escapeHtml(v.name)}</h2>
+                  <div class="vendor-city">${escapeHtml(v.address || "Усть-Каменогорск")}</div>
+                </div>
+                ${floatPill ? `<span class="vendor-card-float-pill">${floatPill}</span>` : ""}
+              </div>
+            </div>`;
+
+          const descText = cleanCardDesc(v.shortDesc);
 
           const pills = [];
-          if (menuCount > 0) pills.push(`<span class="vendor-pill is-accent">Меню: ${menuCount} поз.</span>`);
-          if (pricePhotosCount > 0 || hasPriceText) {
-            const pLabel = pricePhotosCount > 0 ? `Прайс: ${pricePhotosCount} фото` : "Прайс-лист";
-            pills.push(`<span class="vendor-pill is-accent">${pLabel}</span>`);
-          }
-          (v.tags || []).slice(0, 4).forEach((t) => {
-            pills.push(`<span class="vendor-pill">${escapeHtml(t)}</span>`);
+          if (v.hours) pills.push(`<span class="vendor-pill">${escapeHtml(v.hours)}</span>`);
+          if (v.delivery) pills.push(`<span class="vendor-pill">${escapeHtml(v.delivery)}</span>`);
+          if (v.payment) pills.push(`<span class="vendor-pill">${escapeHtml(v.payment)}</span>`);
+          (v.tags || []).slice(0, 3).forEach((t) => {
+            pills.push(`<span class="vendor-pill is-accent">${escapeHtml(t)}</span>`);
           });
           const pillsHtml = pills.length > 0 ? `<div class="vendor-card-badges">${pills.join("")}</div>` : "";
-
-          const quickParts = [];
-          if (v.hours) quickParts.push(`<span class="card-quick-item">${escapeHtml(v.hours)}</span>`);
-          if (v.delivery) quickParts.push(`<span class="card-quick-item">${escapeHtml(v.delivery)}</span>`);
-          if (v.payment) quickParts.push(`<span class="card-quick-item">${escapeHtml(v.payment)}</span>`);
-          const quickHtml = quickParts.length > 0
-            ? `<div class="card-quick-meta">${quickParts.join(" · ")}</div>`
-            : "";
 
           const priceHtml = v.minPrice
             ? `<span class="vendor-price">${escapeHtml(v.minPrice)}</span>`
@@ -2017,19 +2094,14 @@
           return `<article class="vendor-card" data-vendor="${v.id}">
             ${bannerHtml}
             <div class="vendor-card-body">
-              <div>
-                <h2 class="vendor-name">${escapeHtml(v.name)}</h2>
-                <div class="vendor-city">${escapeHtml(v.address || "Усть-Каменогорск")}</div>
-              </div>
-              ${v.shortDesc ? `<p class="vendor-desc">${escapeHtml(v.shortDesc)}</p>` : ""}
+              ${descText ? `<p class="vendor-desc">${escapeHtml(descText)}</p>` : ""}
               ${pillsHtml}
-              ${quickHtml}
               <div class="vendor-footer">
                 ${priceHtml}
                 <div class="btn-row">
                   ${isAdmin ? `<button type="button" class="btn-outline" data-edit-vendor="${v.id}">Изменить</button>` : ""}
                   ${isAdmin ? `<button type="button" class="btn-danger-soft" data-del-vendor="${v.id}">Удалить</button>` : ""}
-                  <button type="button" class="btn-primary-soft" data-vendor="${v.id}">Открыть →</button>
+                  <button type="button" class="btn-open-solid" data-vendor="${v.id}">Открыть →</button>
                 </div>
               </div>
             </div>
@@ -2076,7 +2148,7 @@
           vendorHeroCover.style.display = "none";
         }
         vendorDetailName.textContent = v.name || "";
-        vendorDetailSubtitle.textContent = v.shortDesc || "Усть-Каменогорск";
+        vendorDetailSubtitle.textContent = cleanCardDesc(v.shortDesc) || "Усть-Каменогорск";
         vendorDetailTags.innerHTML = (v.tags || []).map((t) => `<span class="tag-chip">${escapeHtml(t)}</span>`).join("");
 
         const metaRows = [];
